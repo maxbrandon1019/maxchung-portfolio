@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Chassis -->
+  <rect width="32" height="32" rx="7" fill="#090A0F"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+
+  <!-- Geometric Monogram "M" -->
+  <path d="M 7 24 L 7 8 L 12.5 17 L 16 12 L 19.5 17 L 25 8 L 25 24" fill="none" stroke="url(#favGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing Dot Indicator -->
+  <circle cx="16" cy="7.5" r="1.5" fill="url(#goldAccent)"/>
+</svg>

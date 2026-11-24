@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <radialGradient id="ragBgGlow2" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="100%" stop-color="#080B12"/>
+    </radialGradient>
+    <linearGradient id="purpleGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="480" fill="url(#ragBgGlow2)"/>
+  <rect x="20" y="20" width="760" height="440" rx="8" fill="#0C101A" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Top Titlebar -->
+  <line x1="20" y1="58" x2="780" y2="58" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <circle cx="44" cy="39" r="4.5" fill="#EF4444"/>
+  <circle cx="60" cy="39" r="4.5" fill="#F59E0B"/>
+  <circle cx="76" cy="39" r="4.5" fill="#10B981"/>
+  <text x="100" y="43" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#94A3B8">AI RECRUITMENT ENGINE // MAX-AI-RESUME-FILTER (RAG + LANGCHAIN)</text>
+  
+  <rect x="626" y="28" width="138" height="22" rx="3" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+  <circle cx="638" cy="39" r="3" fill="#A855F7"/>
+  <text x="648" y="43" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#C084FC">LLM INFERENCE ACTIVE</text>
+
+  <!-- Main Pipeline Workspace -->
+  <g transform="translate(36, 72)">
+
+    <!-- Column 1: JD Analyzer & Resume Ingestion -->
+    <g transform="translate(0, 0)">
+      <rect width="230" height="340" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      
+      <!-- Box 1A: JD Analyzer -->
+      <g transform="translate(12, 12)">
+        <rect width="206" height="145" rx="4" fill="#131A29" stroke="rgba(56,189,248,0.2)" stroke-width="1"/>
+        <text x="10" y="20" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#38BDF8">01. jd_analyzer.py</text>
+        <text x="10" y="34" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">TARGET ROLE REQUIREMENTS</text>
+
+        <rect x="10" y="42" width="186" height="20" rx="3" fill="#0E131F"/>
+        <text x="18" y="56" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#F8FAFC">Senior AI / Python Engineer</text>
+
+        <text x="10" y="80" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">• LangChain &amp; Vector DBs (Weight: 35%)</text>
+        <text x="10" y="96" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">• FastAPI &amp; Async Python (Weight: 30%)</text>
+        <text x="10" y="112" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">• Docker &amp; Cloud CI/CD (Weight: 20%)</text>
+        <text x="10" y="128" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">• Kubernetes Orchestration (Weight: 15%)</text>
+      </g>
+
+      <!-- Box 1B: Resume Chunking & Vector Ingestion -->
+      <g transform="translate(12, 172)">
+        <rect width="206" height="154" rx="4" fill="#131A29" stroke="rgba(168,85,247,0.2)" stroke-width="1"/>
+        <text x="10" y="20" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#C084FC">02. resume_parser.py</text>
+        <text x="10" y="34" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">CANDIDATE DOCUMENT INGESTION</text>
+
+        <text x="10" y="54" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#F8FAFC">Alex Rivera — M.S. Comp Science</text>
+        <text x="10" y="70" font-family="'JetBrains Mono', monospace" font-size="8" fill="#34D399">✓ 1,420 Tokens Chunked &amp; Vectorized</text>
+
+        <!-- Vector Tensor Graphic -->
+        <g transform="translate(10, 84)">
+          <rect width="186" height="56" rx="3" fill="#0E131F" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <text x="8" y="18" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#64748B">EMBEDDING COORDINATES [DIM: 1536]:</text>
+          <text x="8" y="34" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38BDF8">[+0.0482, -0.1194, +0.8921, ...]</text>
+          <text x="8" y="48" font-family="'JetBrains Mono', monospace" font-size="8" fill="#A855F7">Cosine Similarity Metric: 0.885</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Column 2: Semantic Match Engine & Skill Coverage -->
+    <g transform="translate(244, 0)">
+      <rect width="248" height="340" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="14" y="22" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#F8FAFC">03. llm_client.py (RAG Scorer)</text>
+      <text x="14" y="36" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">SEMANTIC REASONING &amp; GAP MAPPING</text>
+
+      <!-- Big Fit Score Circle -->
+      <g transform="translate(24, 52)">
+        <circle cx="40" cy="40" r="34" fill="none" stroke="#1E293B" stroke-width="6"/>
+        <circle cx="40" cy="40" r="34" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="213" stroke-dashoffset="24" stroke-linecap="round"/>
+        <text x="40" y="43" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#F8FAFC">88.5%</text>
+        <text x="40" y="55" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="600" fill="#10B981">FIT SCORE</text>
+
+        <g transform="translate(90, 18)">
+          <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#F8FAFC">OVERALL MATCH</text>
+          <rect x="0" y="20" width="94" height="20" rx="3" fill="rgba(16,185,129,0.15)"/>
+          <text x="47" y="34" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#34D399">STRONG CANDIDATE</text>
+        </g>
+      </g>
+
+      <!-- Skill Gap Progress Bars -->
+      <g transform="translate(14, 150)">
+        <text x="0" y="12" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#64748B">SKILL COVERAGE BREAKDOWN:</text>
+
+        <!-- Skill 1 -->
+        <g transform="translate(0, 22)">
+          <text x="0" y="10" font-family="'Inter', sans-serif" font-size="9" fill="#CBD5E1">Python / FastAPI</text>
+          <text x="220" y="10" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#34D399">95% Match</text>
+          <rect x="0" y="14" width="220" height="6" rx="3" fill="#1E293B"/>
+          <rect x="0" y="14" width="209" height="6" rx="3" fill="#10B981"/>
+        </g>
+
+        <!-- Skill 2 -->
+        <g transform="translate(0, 52)">
+          <text x="0" y="10" font-family="'Inter', sans-serif" font-size="9" fill="#CBD5E1">LangChain / Vector RAG</text>
+          <text x="220" y="10" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#38BDF8">90% Match</text>
+          <rect x="0" y="14" width="220" height="6" rx="3" fill="#1E293B"/>
+          <rect x="0" y="14" width="198" height="6" rx="3" fill="#0284C7"/>
+        </g>
+
+        <!-- Skill 3 -->
+        <g transform="translate(0, 82)">
+          <text x="0" y="10" font-family="'Inter', sans-serif" font-size="9" fill="#CBD5E1">Docker &amp; Cloud Deployment</text>
+          <text x="220" y="10" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#FBBF24">85% Match</text>
+          <rect x="0" y="14" width="220" height="6" rx="3" fill="#1E293B"/>
+          <rect x="0" y="14" width="187" height="6" rx="3" fill="#F59E0B"/>
+        </g>
+
+        <!-- Skill 4 (Gap) -->
+        <g transform="translate(0, 112)">
+          <text x="0" y="10" font-family="'Inter', sans-serif" font-size="9" fill="#CBD5E1">Kubernetes Orchestration</text>
+          <text x="220" y="10" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#F43F5E">42% (Skill Gap)</text>
+          <rect x="0" y="14" width="220" height="6" rx="3" fill="#1E293B"/>
+          <rect x="0" y="14" width="92" height="6" rx="3" fill="#EF4444"/>
+        </g>
+      </g>
+
+      <text x="14" y="322" font-family="'JetBrains Mono', monospace" font-size="8" fill="#94A3B8">Configuration: configs/app_config.yaml</text>
+    </g>
+
+    <!-- Column 3: report_generator.py Recruiter Decision -->
+    <g transform="translate(506, 0)">
+      <rect width="222" height="340" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="14" y="22" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#F8FAFC">04. report_generator.py</text>
+      <text x="14" y="36" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">EVALUATION DOSSIER</text>
+
+      <!-- Recommendation Card -->
+      <g transform="translate(14, 52)">
+        <rect width="194" height="48" rx="4" fill="#131A29" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
+        <text x="10" y="18" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">HIRING RECOMMENDATION:</text>
+        <text x="10" y="36" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#34D399">PROCEED TO TECH SCREEN</text>
+      </g>
+
+      <!-- Key Insights -->
+      <g transform="translate(14, 114)">
+        <text x="0" y="10" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#F8FAFC">CANDIDATE STRENGTHS:</text>
+        <rect x="0" y="16" width="194" height="64" rx="3" fill="#111625"/>
+        <text x="8" y="32" font-family="'Inter', sans-serif" font-size="8.5" fill="#E2E8F0">• Built production FastAPI APIs.</text>
+        <text x="8" y="48" font-family="'Inter', sans-serif" font-size="8.5" fill="#E2E8F0">• Strong RAG &amp; vector search setup.</text>
+        <text x="8" y="64" font-family="'Inter', sans-serif" font-size="8.5" fill="#E2E8F0">• Solid unit testing &amp; CI/CD flow.</text>
+      </g>
+
+      <!-- Flags -->
+      <g transform="translate(14, 194)">
+        <text x="0" y="10" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#F59E0B">IDENTIFIED SKILL GAPS:</text>
+        <rect x="0" y="16" width="194" height="48" rx="3" fill="#111625"/>
+        <text x="8" y="32" font-family="'Inter', sans-serif" font-size="8.5" fill="#E2E8F0">• Production Kubernetes experience is</text>
+        <text x="8" y="46" font-family="'Inter', sans-serif" font-size="8.5" fill="#E2E8F0">  nascent. Inquire in round 2.</text>
+      </g>
+
+      <!-- JSON Payload Snippet -->
+      <g transform="translate(14, 260)">
+        <rect width="194" height="64" rx="3" fill="#090D16" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <text x="8" y="16" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#64748B">{</text>
+        <text x="16" y="28" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38BDF8">"decision": "SHORTLIST",</text>
+        <text x="16" y="40" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#A855F7">"score": 0.885,</text>
+        <text x="16" y="52" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#34D399">"status": "APPROVED"</text>
+        <text x="8" y="60" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#64748B">}</text>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- Bottom Architecture Pill Footer -->
+  <g transform="translate(36, 424)">
+    <text x="0" y="16" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748B">PIPELINE:</text>
+    <rect x="62" y="4" width="76" height="18" rx="3" fill="#131A29"/>
+    <text x="100" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Python 3.11</text>
+
+    <rect x="144" y="4" width="76" height="18" rx="3" fill="#131A29"/>
+    <text x="182" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">LangChain</text>
+
+    <rect x="226" y="4" width="86" height="18" rx="3" fill="#131A29"/>
+    <text x="269" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">RAG Pipeline</text>
+
+    <rect x="318" y="4" width="76" height="18" rx="3" fill="#131A29"/>
+    <text x="356" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Vector DB</text>
+
+    <rect x="400" y="4" width="82" height="18" rx="3" fill="#131A29"/>
+    <text x="441" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">YAML Config</text>
+
+    <rect x="488" y="4" width="60" height="18" rx="3" fill="#131A29"/>
+    <text x="518" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Docker</text>
+
+    <text x="734" y="16" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#38BDF8">github.com/maxbrandon1019/max-AI-resume-filter</text>
+  </g>
+</svg>

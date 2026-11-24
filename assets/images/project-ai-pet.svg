@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="petBoxGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="mintGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="ollamaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="900" height="520" fill="url(#bgGrad)" rx="12"/>
+  <rect x="1" y="1" width="898" height="518" fill="none" stroke="#334155" stroke-width="1.5" rx="11"/>
+
+  <!-- Top Title Bar -->
+  <rect x="0" y="0" width="900" height="48" fill="#1E293B" rx="12 12 0 0"/>
+  <line x1="0" y1="48" x2="900" y2="48" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="28" cy="24" r="6" fill="#EF4444"/>
+  <circle cx="48" cy="24" r="6" fill="#F59E0B"/>
+  <circle cx="68" cy="24" r="6" fill="#10B981"/>
+  <text x="100" y="29" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600">
+    KATIE LOCAL AI PET // ELECTRON 44 TRANSPARENT COMPANION &amp; OLLAMA STREAMING
+  </text>
+  <rect x="740" y="12" width="136" height="24" rx="4" fill="#047857"/>
+  <text x="748" y="28" fill="#D1FAE5" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">● 100% OFFLINE LOCAL</text>
+
+  <!-- Left: Transparent Desktop Viewport with Pixel Pet Katie -->
+  <rect x="40" y="76" width="370" height="400" rx="10" fill="url(#petBoxGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="40" y="76" width="370" height="34" rx="10 10 0 0" fill="#1E293B"/>
+  <text x="56" y="98" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">
+    TRANSPARENT CLIENT (160×150 SPRITE)
+  </text>
+  
+  <!-- Desktop Screen Illusion -->
+  <rect x="60" y="126" width="330" height="210" rx="8" fill="#0B1329" stroke="#1E293B" stroke-dasharray="4 4"/>
+  <text x="75" y="152" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="10">WINDOWS DESKTOP // CLICK-THROUGH PASS-THROUGH</text>
+
+  <!-- Katie Pixel Pet Silhouette -->
+  <g transform="translate(165, 175)">
+    <!-- Aura Glow -->
+    <circle cx="60" cy="55" r="46" fill="#10B981" opacity="0.15" filter="url(#glow)"/>
+    <!-- Pet Body (Mint Kitty) -->
+    <rect x="25" y="35" width="70" height="55" rx="18" fill="url(#mintGrad)"/>
+    <!-- Ears -->
+    <polygon points="30,38 42,12 52,36" fill="#10B981"/>
+    <polygon points="34,35 42,18 48,35" fill="#FBCFE8"/>
+    <polygon points="68,36 78,12 90,38" fill="#10B981"/>
+    <polygon points="72,35 78,18 86,35" fill="#FBCFE8"/>
+    <!-- Eyes -->
+    <ellipse cx="44" cy="56" rx="4.5" ry="6.5" fill="#064E3B"/>
+    <ellipse cx="76" cy="56" rx="4.5" ry="6.5" fill="#064E3B"/>
+    <circle cx="46" cy="54" r="1.8" fill="#FFFFFF"/>
+    <circle cx="78" cy="54" r="1.8" fill="#FFFFFF"/>
+    <!-- Cheeks -->
+    <circle cx="36" cy="65" r="5" fill="#F472B6" opacity="0.8"/>
+    <circle cx="84" cy="65" r="5" fill="#F472B6" opacity="0.8"/>
+    <!-- Nose & Mouth -->
+    <polygon points="58,62 62,62 60,65" fill="#E11D48"/>
+    <path d="M 54 67 Q 60 72 66 67" stroke="#064E3B" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Whiskers -->
+    <line x1="20" y1="58" x2="32" y2="60" stroke="#047857" stroke-width="1.8"/>
+    <line x1="20" y1="65" x2="31" y2="65" stroke="#047857" stroke-width="1.8"/>
+    <line x1="88" y1="60" x2="100" y2="58" stroke="#047857" stroke-width="1.8"/>
+    <line x1="89" y1="65" x2="100" y2="65" stroke="#047857" stroke-width="1.8"/>
+    <!-- Speech Bubble -->
+    <rect x="-35" y="-55" width="190" height="42" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <polygon points="40,-13 50,-13 46,-2" fill="#FFFFFF"/>
+    <text x="-22" y="-35" fill="#0F172A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">"Local Ollama ready!"</text>
+    <text x="-22" y="-20" fill="#059669" font-family="'JetBrains Mono', monospace" font-size="9">Streaming tokens · 0ms cloud</text>
+  </g>
+
+  <!-- Interactive Action Chips below Pet -->
+  <rect x="60" y="356" width="94" height="26" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+  <text x="70" y="373" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9.5">🎒 Code Backpack</text>
+
+  <rect x="162" y="356" width="102" height="26" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+  <text x="170" y="373" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9.5">❤️ Care for Max</text>
+
+  <rect x="272" y="356" width="118" height="26" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+  <text x="280" y="373" fill="#E2E8F0" font-family="'JetBrains Mono', monospace" font-size="9.5">🐾 11 Pixel Pets</text>
+
+  <rect x="60" y="394" width="330" height="66" rx="6" fill="#0B1329" stroke="#1E293B"/>
+  <text x="74" y="415" fill="#FBBF24" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">HITBOX OPTIMIZATION:</text>
+  <text x="74" y="432" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="9.5">setIgnoreMouseEvents(true, {forward: true})</text>
+  <text x="74" y="447" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="9.5">Painted-sprite hitboxes keep clicks alive only on pet.</text>
+
+  <!-- Right: Architecture & Local AI Stream Flow -->
+  <rect x="440" y="76" width="420" height="400" rx="10" fill="url(#petBoxGrad)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="440" y="76" width="420" height="34" rx="10 10 0 0" fill="#1E293B"/>
+  <text x="456" y="98" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">
+    SYSTEM SUBSYSTEMS &amp; PIPELINE
+  </text>
+
+  <!-- Block 1: Electron 44 Main Process -->
+  <rect x="460" y="126" width="380" height="74" rx="6" fill="#0B1329" stroke="#334155"/>
+  <text x="475" y="148" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">01 // ELECTRON 44 TRANSPARENT ENGINE</text>
+  <text x="475" y="166" fill="#CBD5E1" font-family="'JetBrains Mono', monospace" font-size="10">Always-On-Top frameless window · Painted sprite physics</text>
+  <text x="475" y="183" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="9.5">Node 22.12+ · IPC Bridging · OS Tray &amp; Idle State Telemetry</text>
+
+  <!-- Connector Line -->
+  <line x1="650" y1="200" x2="650" y2="218" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="646,218 654,218 650,224" fill="#38BDF8"/>
+
+  <!-- Block 2: Local Ollama Streaming API -->
+  <rect x="460" y="224" width="380" height="76" rx="6" fill="#0B1329" stroke="#059669"/>
+  <text x="475" y="246" fill="#34D399" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">02 // LOCAL OLLAMA STREAMING SUBSYSTEM</text>
+  <text x="475" y="264" fill="#CBD5E1" font-family="'JetBrains Mono', monospace" font-size="10">Local REST API (/api/chat) · Chunked response generator</text>
+  <text x="475" y="281" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="9.5">Zero cloud telemetry · Multi-model hot swap (Llama, Mistral, Phi)</text>
+
+  <!-- Connector Line -->
+  <line x1="650" y1="300" x2="650" y2="318" stroke="#34D399" stroke-width="2" stroke-dasharray="3 3"/>
+  <polygon points="646,318 654,318 650,324" fill="#34D399"/>
+
+  <!-- Block 3: Code Backpack & Local Tools -->
+  <rect x="460" y="324" width="380" height="74" rx="6" fill="#0B1329" stroke="#334155"/>
+  <text x="475" y="346" fill="#F59E0B" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">03 // CODE BACKPACK &amp; COMPANION UTILITIES</text>
+  <text x="475" y="364" fill="#CBD5E1" font-family="'JetBrains Mono', monospace" font-size="10">Drag-and-drop file explainer &amp; review · Clipboard assistant</text>
+  <text x="475" y="381" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="9.5">Local JSON persistence · Multi-pet council &amp; health coach</text>
+
+  <!-- Status Bar at Bottom Right -->
+  <rect x="460" y="414" width="380" height="46" rx="6" fill="#1E293B" stroke="#475569"/>
+  <text x="476" y="434" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="9.5">BENCHMARKS:</text>
+  <text x="476" y="449" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">&lt;20ms First Token · 0 Cloud Leaks · &lt;65MB Idle Footprint · 60 FPS</text>
+</svg>

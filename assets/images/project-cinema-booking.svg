@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <radialGradient id="cinemaBgGlow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="100%" stop-color="#080B12"/>
+    </radialGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="projLight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="480" fill="url(#cinemaBgGlow)"/>
+  <rect x="20" y="20" width="760" height="440" rx="8" fill="#0C101A" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- UWP Titlebar -->
+  <line x1="20" y1="58" x2="780" y2="58" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="36" y="34" width="14" height="14" rx="2" fill="none" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="39" y1="41" x2="47" y2="41" stroke="#64748B" stroke-width="1.2"/>
+  <text x="60" y="45" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#94A3B8">UCCB1223 // CHUNGCHUNGCINEMA — UWP DESKTOP RESERVATION CLIENT</text>
+  
+  <!-- Window Controls (Windows 11 style) -->
+  <g transform="translate(710, 34)">
+    <line x1="0" y1="7" x2="10" y2="7" stroke="#64748B" stroke-width="1.2"/>
+    <rect x="18" y="2" width="10" height="10" fill="none" stroke="#64748B" stroke-width="1.2"/>
+    <path d="M 36 2 L 46 12 M 46 2 L 36 12" stroke="#EF4444" stroke-width="1.2"/>
+  </g>
+
+  <!-- Sub-Header / Venue Picker Bar -->
+  <g transform="translate(36, 72)">
+    <!-- Venue Selector Dropdown -->
+    <rect width="260" height="32" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    <text x="12" y="20" font-family="'JetBrains Mono', monospace" font-size="10" fill="#64748B">VENUE:</text>
+    <text x="62" y="20" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600" fill="#F1F5F9">FICT Cinema Hall 01 (Dolby)</text>
+    <polygon points="242,18 248,18 245,22" fill="#94A3B8"/>
+
+    <!-- Showtime & Film Info -->
+    <rect x="272" y="0" width="310" height="32" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <text x="284" y="20" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600" fill="#38BDF8">▶ Interstellar (IMAX 2D)</text>
+    <text x="450" y="20" font-family="'JetBrains Mono', monospace" font-size="10" fill="#94A3B8">20:30 · 169 MIN</text>
+
+    <!-- Platform Badge -->
+    <rect x="594" y="0" width="134" height="32" rx="4" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.3)" stroke-width="1"/>
+    <text x="661" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#38BDF8">C# · XAML · UWP</text>
+  </g>
+
+  <!-- Left: Interactive Auditorium Seating Grid -->
+  <g transform="translate(36, 118)">
+    <rect width="460" height="295" rx="6" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- Projector light cone -->
+    <polygon points="230,12 80,68 380,68" fill="url(#projLight)"/>
+
+    <!-- Screen Curve -->
+    <path d="M 60 42 Q 230 20 400 42" stroke="#38BDF8" stroke-width="3.5" fill="none"/>
+    <path d="M 60 42 Q 230 20 400 42 L 400 58 Q 230 36 60 58 Z" fill="url(#screenGrad)"/>
+    <text x="230" y="36" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#E0F2FE">AUDITORIUM PROJECTION SCREEN</text>
+
+    <!-- Seat Matrix (6 Rows A-F, 8 Cols 1-8) -->
+    <!-- Col Numbers -->
+    <g transform="translate(64, 66)" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#64748B">
+      <text x="12" y="0" text-anchor="middle">1</text>
+      <text x="44" y="0" text-anchor="middle">2</text>
+      <text x="76" y="0" text-anchor="middle">3</text>
+      <text x="108" y="0" text-anchor="middle">4</text>
+      <text x="172" y="0" text-anchor="middle">5</text>
+      <text x="204" y="0" text-anchor="middle">6</text>
+      <text x="236" y="0" text-anchor="middle">7</text>
+      <text x="268" y="0" text-anchor="middle">8</text>
+    </g>
+
+    <!-- Seats Layout -->
+    <!-- Row A: Standard -->
+    <g transform="translate(42, 82)">
+      <text x="0" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">A</text>
+      <rect x="22" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="54" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="86" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="118" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <!-- Aisle -->
+      <rect x="182" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="214" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="246" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="278" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <text x="312" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">A</text>
+    </g>
+
+    <!-- Row B: Standard -->
+    <g transform="translate(42, 108)">
+      <text x="0" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">B</text>
+      <rect x="22" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="54" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="86" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="118" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <!-- Aisle -->
+      <rect x="182" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="214" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="246" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="278" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <text x="312" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">B</text>
+    </g>
+
+    <!-- Row C: VIP Lounge (Gold) + Active Selection (C5, C6) -->
+    <g transform="translate(42, 134)">
+      <text x="0" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#F59E0B">C</text>
+      <rect x="22" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <rect x="54" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <rect x="86" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="118" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <!-- Aisle + SELECTED SEATS C5, C6 (CYAN GLOW) -->
+      <rect x="182" y="0" width="22" height="18" rx="3" fill="#0284C7" stroke="#38BDF8" stroke-width="2"/>
+      <text x="193" y="13" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#FFFFFF">✓</text>
+      <rect x="214" y="0" width="22" height="18" rx="3" fill="#0284C7" stroke="#38BDF8" stroke-width="2"/>
+      <text x="225" y="13" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#FFFFFF">✓</text>
+      <rect x="246" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <rect x="278" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <text x="312" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#F59E0B">C</text>
+    </g>
+
+    <!-- Row D: VIP Lounge (Gold) -->
+    <g transform="translate(42, 160)">
+      <text x="0" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#F59E0B">D</text>
+      <rect x="22" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <rect x="54" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="86" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="118" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <!-- Aisle -->
+      <rect x="182" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <rect x="214" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <rect x="246" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="278" y="0" width="22" height="18" rx="3" fill="#F59E0B" opacity="0.9"/>
+      <text x="312" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#F59E0B">D</text>
+    </g>
+
+    <!-- Row E: Standard -->
+    <g transform="translate(42, 186)">
+      <text x="0" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">E</text>
+      <rect x="22" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="54" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="86" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="118" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <!-- Aisle -->
+      <rect x="182" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="214" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="246" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="278" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <text x="312" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">E</text>
+    </g>
+
+    <!-- Row F: Standard -->
+    <g transform="translate(42, 212)">
+      <text x="0" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">F</text>
+      <rect x="22" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="54" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="86" y="0" width="22" height="18" rx="3" fill="#EF4444" opacity="0.85"/>
+      <rect x="118" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <!-- Aisle -->
+      <rect x="182" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="214" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="246" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <rect x="278" y="0" width="22" height="18" rx="3" fill="#10B981" opacity="0.9"/>
+      <text x="312" y="14" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#64748B">F</text>
+    </g>
+
+    <!-- Interactive Seat Legend (Matching XAML code) -->
+    <g transform="translate(24, 252)">
+      <rect x="0" y="0" width="412" height="28" rx="3" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <!-- Green: Available -->
+      <rect x="14" y="8" width="12" height="12" rx="2" fill="#10B981"/>
+      <text x="32" y="18" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">Available (RM 18)</text>
+
+      <!-- Gold: VIP -->
+      <rect x="126" y="8" width="12" height="12" rx="2" fill="#F59E0B"/>
+      <text x="144" y="18" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">VIP (RM 24)</text>
+
+      <!-- Cyan: Selected -->
+      <rect x="214" y="8" width="12" height="12" rx="2" fill="#0284C7" stroke="#38BDF8" stroke-width="1.5"/>
+      <text x="232" y="18" font-family="'Inter', sans-serif" font-size="9.5" fill="#38BDF8" font-weight="600">Selected (2)</text>
+
+      <!-- Red: Occupied -->
+      <rect x="310" y="8" width="12" height="12" rx="2" fill="#EF4444"/>
+      <text x="328" y="18" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">Occupied</text>
+    </g>
+  </g>
+
+  <!-- Right: Reservation Summary & Concessions Module -->
+  <g transform="translate(510, 118)">
+    <rect width="254" height="295" rx="6" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    
+    <!-- Module Header -->
+    <rect x="0" y="0" width="254" height="32" rx="6" fill="#131A29"/>
+    <text x="14" y="21" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#F8FAFC">CHECKOUT &amp; RECEIPT</text>
+    <rect x="180" y="6" width="60" height="20" rx="3" fill="rgba(16,185,129,0.12)"/>
+    <text x="210" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#34D399">ACTIVE</text>
+
+    <!-- Ticket Breakdown -->
+    <g transform="translate(14, 46)">
+      <text x="0" y="12" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#64748B">SELECTED SEATS (XAML BINDING):</text>
+      
+      <rect x="0" y="18" width="226" height="36" rx="4" fill="#141E30" stroke="rgba(56,189,248,0.2)" stroke-width="1"/>
+      <text x="10" y="36" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#38BDF8">C5, C6 (VIP Lounge)</text>
+      <text x="216" y="36" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#F8FAFC">RM 48.00</text>
+    </g>
+
+    <!-- F&B Concession Combo -->
+    <g transform="translate(14, 112)">
+      <text x="0" y="12" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#64748B">F&amp;B CONCESSIONS (CART):</text>
+      
+      <rect x="0" y="18" width="226" height="42" rx="4" fill="#141E30" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="10" y="34" font-family="'Inter', sans-serif" font-size="9.5" fill="#CBD5E1">1x Caramel Popcorn (L)</text>
+      <text x="10" y="48" font-family="'Inter', sans-serif" font-size="8.5" fill="#64748B">2x Soft Drinks (Iced Coke)</text>
+      <text x="216" y="38" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#F8FAFC">RM 16.50</text>
+    </g>
+
+    <!-- Totals & Payment Breakdown -->
+    <g transform="translate(14, 184)">
+      <line x1="0" y1="0" x2="226" y2="0" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 2"/>
+      <text x="0" y="18" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">Subtotal</text>
+      <text x="226" y="18" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="#CBD5E1">RM 64.50</text>
+
+      <text x="0" y="34" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">Service Tax (6%)</text>
+      <text x="226" y="34" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="#CBD5E1">RM 3.87</text>
+
+      <text x="0" y="56" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#F8FAFC">TOTAL AMOUNT</text>
+      <text x="226" y="56" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#F59E0B">RM 68.37</text>
+
+      <!-- Confirm Button -->
+      <rect x="0" y="66" width="226" height="32" rx="4" fill="#0284C7"/>
+      <text x="113" y="86" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#FFFFFF">EXECUTE RESERVATION ▶</text>
+    </g>
+  </g>
+
+  <!-- Bottom Architecture Pill Footer -->
+  <g transform="translate(36, 424)">
+    <text x="0" y="16" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748B">ARCHITECTURE:</text>
+    <rect x="90" y="4" width="86" height="18" rx="3" fill="#131A29"/>
+    <text x="133" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">C# Code-Behind</text>
+
+    <rect x="184" y="4" width="96" height="18" rx="3" fill="#131A29"/>
+    <text x="232" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">XAML State Matrix</text>
+
+    <rect x="288" y="4" width="102" height="18" rx="3" fill="#131A29"/>
+    <text x="339" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">ObservableBinding</text>
+
+    <rect x="398" y="4" width="102" height="18" rx="3" fill="#131A29"/>
+    <text x="449" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">SQLite Local Cache</text>
+
+    <text x="734" y="16" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#38BDF8">RAD COURSE UCCB1223</text>
+  </g>
+</svg>

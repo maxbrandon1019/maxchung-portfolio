@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <radialGradient id="erpBgGlow" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="100%" stop-color="#080B12"/>
+    </radialGradient>
+    <linearGradient id="spendLineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="copilotPillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="480" fill="url(#erpBgGlow)"/>
+  <rect x="20" y="20" width="760" height="440" rx="8" fill="#0C101A" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Top Titlebar -->
+  <line x1="20" y1="58" x2="780" y2="58" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <circle cx="44" cy="39" r="4.5" fill="#EF4444"/>
+  <circle cx="60" cy="39" r="4.5" fill="#F59E0B"/>
+  <circle cx="76" cy="39" r="4.5" fill="#10B981"/>
+  <text x="100" y="43" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#94A3B8">ENTERPRISE PLATFORM // MAX-ERP v2.4 (REACT + VITE + TAILWIND)</text>
+  
+  <rect x="626" y="28" width="138" height="22" rx="3" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
+  <circle cx="638" cy="39" r="3" fill="#10B981"/>
+  <text x="648" y="43" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#34D399">FIRESTORE SYNC LIVE</text>
+
+  <!-- Left Sidebar Dock -->
+  <g transform="translate(36, 72)">
+    <rect width="138" height="340" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    
+    <text x="14" y="24" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#64748B">CORE MODULES</text>
+
+    <!-- Nav Items -->
+    <!-- 1. Dashboard (Active) -->
+    <rect x="8" y="36" width="122" height="28" rx="4" fill="#162238" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+    <text x="18" y="54" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#38BDF8">⚡ Dashboard</text>
+
+    <!-- 2. Inventory -->
+    <rect x="8" y="68" width="122" height="28" rx="4" fill="transparent"/>
+    <text x="18" y="86" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">📦 Inventory</text>
+
+    <!-- 3. Operations -->
+    <rect x="8" y="100" width="122" height="28" rx="4" fill="transparent"/>
+    <text x="18" y="118" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">🏭 Operations</text>
+
+    <!-- 4. Procurement -->
+    <rect x="8" y="132" width="122" height="28" rx="4" fill="transparent"/>
+    <text x="18" y="150" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">🛒 Procurement</text>
+
+    <!-- 5. Finance & HR -->
+    <rect x="8" y="164" width="122" height="28" rx="4" fill="transparent"/>
+    <text x="18" y="182" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">👥 Finance / HR</text>
+
+    <!-- 6. AuditContext -->
+    <rect x="8" y="196" width="122" height="28" rx="4" fill="transparent"/>
+    <text x="18" y="214" font-family="'JetBrains Mono', monospace" font-size="9" fill="#94A3B8">📋 AuditContext</text>
+
+    <line x1="8" y1="234" x2="130" y2="234" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- AI Copilot Button -->
+    <rect x="8" y="246" width="122" height="34" rx="4" fill="url(#copilotPillGrad)" opacity="0.2"/>
+    <rect x="8" y="246" width="122" height="34" rx="4" fill="none" stroke="#A78BFA" stroke-width="1"/>
+    <text x="18" y="262" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#C4B5FD">AI ASSISTANT</text>
+    <text x="18" y="274" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#E2E8F0">Autonomous Copilot</text>
+
+    <!-- User Pill -->
+    <g transform="translate(10, 302)">
+      <circle cx="10" cy="14" r="8" fill="#1E293B"/>
+      <text x="10" y="17" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#F8FAFC">M</text>
+      <text x="26" y="14" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="600" fill="#F1F5F9">Max (Admin)</text>
+      <text x="26" y="24" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#64748B">Role: Manager</text>
+    </g>
+  </g>
+
+  <!-- Main Content Grid -->
+  <g transform="translate(186, 72)">
+    
+    <!-- Top 3 KPI Cards -->
+    <g transform="translate(0, 0)">
+      <!-- Card 1: Inventory SKUs -->
+      <rect width="176" height="66" rx="4" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="12" y="20" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#64748B">ACTIVE INVENTORY</text>
+      <text x="12" y="44" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="#F8FAFC">1,420 SKUs</text>
+      <text x="12" y="58" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#10B981">+5.4% Restocked</text>
+
+      <!-- Card 2: Procurement Spend -->
+      <rect x="186" y="0" width="190" height="66" rx="4" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="198" y="20" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#64748B">PROCUREMENT SPEND</text>
+      <text x="198" y="44" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="#38BDF8">$48,250</text>
+      <text x="198" y="58" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Cap: $55,000 (87.7%)</text>
+
+      <!-- Card 3: Production Insights -->
+      <rect x="386" y="0" width="192" height="66" rx="4" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="398" y="20" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#64748B">PRODUCTION HEALTH</text>
+      <text x="398" y="44" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="#10B981">94.6% OEE</text>
+      <text x="398" y="58" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#F59E0B">Yield +1.8% vs Target</text>
+    </g>
+
+    <!-- Center Left: ProcurementSpendChart.tsx -->
+    <g transform="translate(0, 78)">
+      <rect width="320" height="174" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="14" y="22" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#F8FAFC">ProcurementSpendChart.tsx</text>
+      <text x="14" y="35" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">MONTHLY SPEND VS ALLOCATED CEILING</text>
+
+      <!-- Chart Grid Lines -->
+      <line x1="24" y1="60" x2="300" y2="60" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <line x1="24" y1="95" x2="300" y2="95" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <line x1="24" y1="130" x2="300" y2="130" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+      <!-- Budget Ceiling Line (Dotted Amber) -->
+      <line x1="24" y1="72" x2="300" y2="72" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text x="246" y="68" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#FBBF24">CAP: $55K</text>
+
+      <!-- Area Path under Curve -->
+      <path d="M 30 120 Q 80 135 120 100 T 210 90 T 290 82 L 290 148 L 30 148 Z" fill="url(#spendLineGrad)"/>
+      <!-- Actual Spend Curve -->
+      <path d="M 30 120 Q 80 135 120 100 T 210 90 T 290 82" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+
+      <!-- Points -->
+      <circle cx="30" cy="120" r="3" fill="#38BDF8"/>
+      <circle cx="120" cy="100" r="3" fill="#38BDF8"/>
+      <circle cx="210" cy="90" r="3" fill="#38BDF8"/>
+      <circle cx="290" cy="82" r="4" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+
+      <!-- Month Labels -->
+      <text x="30" y="160" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">JAN</text>
+      <text x="95" y="160" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">FEB</text>
+      <text x="160" y="160" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">MAR</text>
+      <text x="225" y="160" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">APR</text>
+      <text x="290" y="160" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38BDF8" font-weight="700">MAY (NOW)</text>
+    </g>
+
+    <!-- Center Right: ProductionInsights.tsx & ActivityHeatmap.tsx -->
+    <g transform="translate(330, 78)">
+      <rect width="248" height="174" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="14" y="22" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#F8FAFC">ProductionInsights.tsx</text>
+      
+      <!-- Progress Bar 1 -->
+      <g transform="translate(14, 34)">
+        <text x="0" y="10" font-family="'Inter', sans-serif" font-size="9" fill="#94A3B8">Line A: CNC Machining</text>
+        <text x="220" y="10" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#34D399">96.2%</text>
+        <rect x="0" y="15" width="220" height="6" rx="3" fill="#1E293B"/>
+        <rect x="0" y="15" width="211" height="6" rx="3" fill="#10B981"/>
+      </g>
+
+      <!-- Progress Bar 2 -->
+      <g transform="translate(14, 62)">
+        <text x="0" y="10" font-family="'Inter', sans-serif" font-size="9" fill="#94A3B8">Line B: Component Assembly</text>
+        <text x="220" y="10" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#38BDF8">92.4%</text>
+        <rect x="0" y="15" width="220" height="6" rx="3" fill="#1E293B"/>
+        <rect x="0" y="15" width="203" height="6" rx="3" fill="#0284C7"/>
+      </g>
+
+      <!-- ActivityHeatmap.tsx -->
+      <g transform="translate(14, 94)">
+        <text x="0" y="12" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#64748B">ActivityHeatmap.tsx (Audit Stream)</text>
+        
+        <!-- 3 rows x 12 cols squares -->
+        <g transform="translate(0, 20)">
+          <!-- Row 1 -->
+          <rect x="0" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.3"/>
+          <rect x="16" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.7"/>
+          <rect x="32" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.9"/>
+          <rect x="48" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.4"/>
+          <rect x="64" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.8"/>
+          <rect x="80" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.95"/>
+          <rect x="96" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.5"/>
+          <rect x="112" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.85"/>
+          <rect x="128" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.9"/>
+          <rect x="144" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.6"/>
+          <rect x="160" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.3"/>
+          <rect x="176" y="0" width="12" height="12" rx="2" fill="#10B981" opacity="0.9"/>
+
+          <!-- Row 2 -->
+          <rect x="0" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.8"/>
+          <rect x="16" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.95"/>
+          <rect x="32" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.4"/>
+          <rect x="48" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.6"/>
+          <rect x="64" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.9"/>
+          <rect x="80" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.3"/>
+          <rect x="96" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.75"/>
+          <rect x="112" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.9"/>
+          <rect x="128" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.85"/>
+          <rect x="144" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.4"/>
+          <rect x="160" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.95"/>
+          <rect x="176" y="16" width="12" height="12" rx="2" fill="#10B981" opacity="0.7"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Bottom: AIAssistant.tsx Copilot Output Box -->
+    <g transform="translate(0, 260)">
+      <rect width="578" height="80" rx="5" fill="#111625" stroke="rgba(167,139,250,0.3)" stroke-width="1"/>
+      
+      <!-- Copilot Tag -->
+      <rect x="12" y="12" width="112" height="20" rx="3" fill="rgba(167,139,250,0.18)"/>
+      <text x="68" y="26" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#C4B5FD">⚡ AIAssistant.tsx</text>
+      
+      <text x="136" y="26" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">PREDICTIVE STOCK REORDER &amp; REQUISITION COPILOT</text>
+      
+      <text x="14" y="48" font-family="'Inter', sans-serif" font-size="9.5" fill="#E2E8F0">
+        "Inventory anomaly: SKU-4091 (Servo Motors) has dipped below 15-day safety buffer. Auto-drafted PO #892 for Apex Industrial at $4,200."
+      </text>
+
+      <g transform="translate(14, 62)">
+        <text x="0" y="0" font-family="'JetBrains Mono', monospace" font-size="8" fill="#10B981">● Requisition ready for 1-click approval</text>
+        <text x="260" y="0" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38BDF8">Audit Hash: #c4f9a08e1</text>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- Bottom Architecture Pill Footer -->
+  <g transform="translate(36, 424)">
+    <text x="0" y="16" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748B">STACK:</text>
+    <rect x="52" y="4" width="70" height="18" rx="3" fill="#131A29"/>
+    <text x="87" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">React 18</text>
+
+    <rect x="128" y="4" width="82" height="18" rx="3" fill="#131A29"/>
+    <text x="169" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">TypeScript</text>
+
+    <rect x="216" y="4" width="90" height="18" rx="3" fill="#131A29"/>
+    <text x="261" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">TailwindCSS</text>
+
+    <rect x="312" y="4" width="118" height="18" rx="3" fill="#131A29"/>
+    <text x="371" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Firebase Firestore</text>
+
+    <rect x="436" y="4" width="86" height="18" rx="3" fill="#131A29"/>
+    <text x="479" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Bun Runtime</text>
+
+    <rect x="528" y="4" width="96" height="18" rx="3" fill="#131A29"/>
+    <text x="576" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">AI Copilot Core</text>
+
+    <text x="734" y="16" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#38BDF8">github.com/maxbrandon1019/Max-ERP</text>
+  </g>
+</svg>

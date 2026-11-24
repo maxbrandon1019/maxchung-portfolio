@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Max — Information Systems & Data Analytics Studio. UTAR Undergraduate. Features live interactive data simulators, machine learning explainability models, and systems engineering.">
+  <meta name="author" content="Max">
+  <meta name="theme-color" content="#090A0F">
+  <title>Max — Information Systems &amp; Data Studio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Max — Information Systems &amp; Data Studio">
+  <meta property="og:description" content="Interactive digital portfolio featuring client-side ML explainability simulators, live data pipelines, and systems engineering.">
+  <meta property="og:image" content="assets/images/project-portfolio-system.svg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Max — Information Systems &amp; Data Studio">
+  <meta name="twitter:description" content="Interactive digital portfolio featuring client-side ML explainability simulators, live data pipelines, and systems engineering.">
+  <meta name="twitter:image" content="assets/images/project-portfolio-system.svg">
+
+  <!-- Google Fonts: Space Grotesk (Modern Tech Headings), Inter (Clean Body), JetBrains Mono (Code/Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       0. LIVE TELEMETRY & SYSTEM STATUS STRIP
+       ========================================================================= -->
+  <aside class="telemetry-strip" aria-label="System status notice">
+    <div class="container strip-inner">
+      <div class="strip-left">
+        <span class="live-pulse"></span>
+        <span class="telemetry-node font-mono">SYSTEM_ONLINE</span>
+        <span class="strip-divider">/</span>
+        <span class="telemetry-label font-mono">UTAR FICT · BACHELOR OF INFORMATION SYSTEMS (HONS)</span>
+      </div>
+      <div class="strip-right">
+        <span class="font-mono strip-geo">📍 KAMPAR &amp; KUALA LUMPUR, MALAYSIA</span>
+        <span class="strip-divider">/</span>
+        <span class="font-mono strip-clock" id="liveClock">UTC+8 --:--:--</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       HEADER & NAVIGATION (WITH THEME TOGGLE)
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      
+      <a class="brand-monogram" href="#home" aria-label="Max Home">
+        <div class="brand-symbol font-mono">M<span>_</span></div>
+        <div class="brand-text">
+          <span class="brand-name">MAX CHUNG</span>
+          <span class="brand-sub font-mono">DATA &amp; IS STUDIO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="nav-desktop font-mono" aria-label="Main Navigation">
+        <a class="nav-link active" href="#home">00.Overview</a>
+        <a class="nav-link" href="#about">01.About</a>
+        <a class="nav-link" href="#simulation-lab">02.Simulators</a>
+        <a class="nav-link" href="#projects">03.Projects</a>
+        <a class="nav-link" href="#experience">04.Experience</a>
+        <a class="nav-link" href="#value-proposition">05.Value</a>
+        <a class="nav-link" href="#skills">06.Capabilities</a>
+        <a class="nav-link" href="#terminal-section">07.Terminal</a>
+        <a class="nav-link" href="#contact">08.Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        
+        <!-- THEME TOGGLE BUTTON (White / Black Theme) -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
+          <span class="theme-icon icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-text font-mono" id="themeModeLabel">Dark</span>
+        </button>
+
+        <button class="btn-dossier" id="openDossierBtn" aria-label="Open Academic Dossier Modal">
+          <span class="dossier-dot"></span>
+          <span>Dossier &gt;</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="nav-mobile" id="navMobile" aria-hidden="true">
+      <nav class="mobile-links font-mono" aria-label="Mobile Navigation">
+        <a class="mobile-link" href="#home">00 // Overview</a>
+        <a class="mobile-link" href="#about">01 // About Me</a>
+        <a class="mobile-link" href="#simulation-lab">02 // Simulators</a>
+        <a class="mobile-link" href="#projects">03 // Selected Projects</a>
+        <a class="mobile-link" href="#experience">04 // Experience</a>
+        <a class="mobile-link" href="#value-proposition">05 // Why Work With Me</a>
+        <a class="mobile-link" href="#skills">06 // Capabilities</a>
+        <a class="mobile-link" href="#terminal-section">07 // Terminal CLI</a>
+        <a class="mobile-link" href="#contact">08 // Contact</a>
+      </nav>
+      <div class="mobile-actions">
+        <button class="btn btn-primary btn-block font-mono" id="mobileDossierBtn">
+          Launch Academic Dossier &gt;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- =========================================================================
+         SECTION 1: HERO & ATTAINMENT METRICS
+         ========================================================================= -->
+    <section class="hero-section" id="home">
+      <div class="container hero-layout">
+        
+        <div class="hero-intro">
+          
+          <div class="hero-meta-strip font-mono">
+            <span class="status-pill status-pill-primary">INFO_SYSTEMS // 2026</span>
+            <span class="status-pill">UTAR FICT</span>
+            <span class="status-pill">TALENTBANK INTERN</span>
+          </div>
+
+          <h1 class="hero-title">
+            Information Systems Student Interested in <span class="hero-highlight">Data, Technology</span> &amp; Digital Transformation.
+          </h1>
+
+          <p class="hero-narrative">
+            Hi, I'm <strong>Max</strong>. I'm an Information Systems student at Universiti Tunku Abdul Rahman (UTAR), passionate about exploring how data and technology can solve real-world business problems.
+          </p>
+
+          <p class="hero-subtext">
+            I enjoy working with data, building practical digital solutions, and exploring the intersection of business processes and emerging technologies.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions-cluster">
+            <a class="btn btn-primary" href="#simulation-lab">
+              Launch Simulators <span class="arrow">→</span>
+            </a>
+            <a class="btn btn-secondary" href="#projects">
+              Explore 7 Projects
+            </a>
+            <button class="btn btn-ghost font-mono" id="heroDossierTrigger">
+              View Formal Dossier [CV]
+            </button>
+          </div>
+
+          <!-- Quick Anchors -->
+          <div class="hero-quick-footer font-mono">
+            <span>GitHub: <a href="https://github.com/maxbrandon1019" target="_blank" rel="noreferrer" class="link-underline">@maxbrandon1019 ↗</a></span>
+            <span>LinkedIn: <a href="https://www.linkedin.com/in/maxlcchung" target="_blank" rel="noreferrer" class="link-underline">in/maxlcchung ↗</a></span>
+            <span>Focus: <em>Explainable AI · SQL · BI</em></span>
+          </div>
+
+        </div>
+
+        <!-- Right Side: 4-Card Modern Stat Bento Grid -->
+        <div class="hero-metrics-grid">
+          
+          <!-- Card 1: CGPA & Foundation -->
+          <article class="metric-card metric-accent-gold">
+            <div class="metric-top font-mono">
+              <span class="metric-tag">ACADEMIC ATTAINMENT</span>
+              <span class="metric-time">UTAR FICT</span>
+            </div>
+            <div class="metric-num font-mono">3.39<span style="font-size: 0.95rem; font-weight: 400; color: var(--text-muted);"> · 3.51</span></div>
+            <div class="metric-title">Degree (3.39) · Foundation (3.51)</div>
+            <p class="metric-detail">
+              B.InfoSys (Hons) Digital Economy Tech &amp; Foundation in Arts (Management &amp; Accountancy). UTAR USSDC Platinum Award.
+            </p>
+            <div class="metric-bottom font-mono">
+              <span class="indicator-dot dot-gold"></span> FICT · USSDC Platinum (210 Pts)
+            </div>
+          </article>
+
+          <!-- Card 2: Industry Internship -->
+          <article class="metric-card metric-accent-emerald">
+            <div class="metric-top font-mono">
+              <span class="metric-tag">INDUSTRY APPOINTMENT</span>
+              <span class="metric-time">2026 – 2027</span>
+            </div>
+            <div class="metric-num font-mono">Talentbank</div>
+            <div class="metric-title">Data Analyst Intern</div>
+            <p class="metric-detail">
+              Database architecture, large-scale survey data cleansing, automated PDF resume parsing, and BI dashboard reporting.
+            </p>
+            <div class="metric-bottom font-mono">
+              <span class="indicator-dot dot-emerald"></span> Sri Hartamas, Kuala Lumpur
+            </div>
+          </article>
+
+          <!-- Card 3: Software & Systems -->
+          <article class="metric-card metric-accent-blue">
+            <div class="metric-top font-mono">
+              <span class="metric-tag">SOFTWARE &amp; RESEARCH</span>
+              <span class="metric-time">FULL STACK</span>
+            </div>
+            <div class="metric-num font-mono">7 Systems</div>
+            <div class="metric-title">Engineered Builds</div>
+            <p class="metric-detail">
+              Spanning FYP Explainable AI, Max ERP, RAG resume filtering, personal finance analytics, UWP desktop, and zero-dependency web labs.
+            </p>
+            <div class="metric-bottom font-mono">
+              <span class="indicator-dot dot-blue"></span> Python · Laravel · FastAPI · C#
+            </div>
+          </article>
+
+          <!-- Card 4: Methodological Focus -->
+          <article class="metric-card metric-accent-purple">
+            <div class="metric-top font-mono">
+              <span class="metric-tag">EMPIRICAL METHODOLOGY</span>
+              <span class="metric-time">METHODOLOGY</span>
+            </div>
+            <div class="metric-num font-mono">XAI &amp; BI</div>
+            <div class="metric-title">Explainable Analytics</div>
+            <p class="metric-detail">
+              Model interpretability through SHAP feature importance, DiCE counterfactuals, relational SQL schema integrity, and KPI intelligence.
+            </p>
+            <div class="metric-bottom font-mono">
+              <span class="indicator-dot dot-purple"></span> Transparency First
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 1B: ABOUT & ACADEMIC FOUNDATION
+         ========================================================================= -->
+    <section class="about-section section-boundary" id="about">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">01 // ACADEMIC FOUNDATION &amp; PHILOSOPHY</span>
+            <span class="meta-sub">BRIDGING BUSINESS PROCESSES &amp; SYSTEMS</span>
+          </div>
+          <h2 class="section-title">About &amp; Academic Perspective</h2>
+          <p class="section-description">
+            Understanding the strategic relationship between business processes, relational data structures, and intelligent software engineering.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          
+          <!-- Left Column: Authentic Narrative -->
+          <div class="about-narrative-box">
+            <p class="about-narrative-lead">
+              I'm currently pursuing a <strong>Bachelor of Information Systems (Honours) in Digital Economy Technology</strong> at Universiti Tunku Abdul Rahman (UTAR).
+            </p>
+            <p class="about-narrative-p">
+              My academic journey has allowed me to explore various areas of information technology, including programming, database management, data analytics, enterprise resource planning (ERP), digital business strategy, and machine learning.
+            </p>
+            <p class="about-narrative-p">
+              Beyond academic coursework, I enjoy experimenting with different technologies and developing practical solutions that address real-world business challenges. I believe in continuous learning and improving my technical and analytical capabilities through hands-on projects and practical experience.
+            </p>
+
+            <div class="about-quote-block">
+              <p class="about-quote-text">
+                "I am particularly interested in how data can support business decision-making, improve operational efficiency and contribute to digital transformation."
+              </p>
+            </div>
+
+            <p class="about-narrative-p" style="margin-bottom: 0;">
+              My professional identity communicates that of an Information Systems practitioner who bridges organizational workflows, empirical data analytics, and robust software implementation.
+            </p>
+          </div>
+
+          <!-- Right Column: Career Intent & UTAR Credentials Stack -->
+          <div class="intent-credentials-stack">
+            
+            <!-- Card 1: Career Intent & Availability -->
+            <div class="career-intent-card">
+              <div class="intent-header font-mono">
+                <span class="intent-tag">CAREER APPOINTMENT // STATUS</span>
+                <span class="intent-pulse-pill"><span class="indicator-dot dot-emerald" style="margin:0;"></span> OPEN FOR HIRES</span>
+              </div>
+              <h3 class="intent-headline">Targeting Graduate &amp; Analyst Appointments</h3>
+              <p class="about-narrative-p" style="font-size: 0.88rem; margin-bottom: 10px;">
+                Seeking full-time roles starting 2026/2027 where data-driven insight, process automation, and software engineering intersect:
+              </p>
+
+              <div class="intent-roles-list font-mono">
+                <span class="intent-role-badge">Data Analytics</span>
+                <span class="intent-role-badge">Business Intelligence</span>
+                <span class="intent-role-badge">Digital Transformation</span>
+                <span class="intent-role-badge">FinTech / Systems Dev</span>
+                <span class="intent-role-badge">IT Governance</span>
+              </div>
+
+              <div class="intent-detail-row font-mono">
+                <span>📍 Location:</span>
+                <span class="text-bright">Malaysia (KL, Selangor, Penang, Perak) &amp; Remote</span>
+              </div>
+              <div class="intent-detail-row font-mono">
+                <span>⚡ Modality:</span>
+                <span class="text-bright">Full-Time, Graduate Associate, Hybrid</span>
+              </div>
+            </div>
+
+            <!-- Card 2: UTAR Academic Attainment & Honors -->
+            <div class="credentials-card">
+              <div class="section-meta font-mono" style="margin-bottom: 8px;">
+                <span class="text-accent-gold" style="font-size: 0.75rem; font-weight: 700;">ACADEMIC ATTAINMENT &amp; HONORS // UTAR</span>
+              </div>
+              <h4 class="cred-title">Universiti Tunku Abdul Rahman (UTAR)</h4>
+              <div class="cred-dept">Faculty of Information and Communication Technology (FICT)</div>
+              
+              <!-- Degree Record -->
+              <div style="margin-top: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                <div class="font-mono text-bright" style="font-size: 0.86rem; font-weight: 600;">
+                  Bachelor of Information Systems (Honours) Digital Economy Technology
+                </div>
+                <div class="font-mono" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+                  Kampar Campus, Perak, Malaysia · 2023 – Present
+                </div>
+                <div class="font-mono text-accent-gold" style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;">
+                  Cumulative GPA: 3.39 / 4.00 (Honours Degree with Merit)
+                </div>
+              </div>
+
+              <!-- Foundation Record -->
+              <div style="margin-top: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);">
+                <div class="font-mono text-bright" style="font-size: 0.86rem; font-weight: 600;">
+                  Foundation in Arts (Management and Accountancy)
+                </div>
+                <div class="font-mono" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+                  Centre for Foundation Studies (CFS) · Pre-University
+                </div>
+                <div class="font-mono text-accent-gold" style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;">
+                  Cumulative GPA: 3.51 / 4.00 (Very Good)
+                </div>
+              </div>
+
+              <!-- Co-Curricular Awards & Community Project -->
+              <div style="margin-top: 12px;">
+                <div class="font-mono" style="font-size: 0.74rem; color: var(--accent-primary); font-weight: 700; margin-bottom: 6px; letter-spacing: 0.05em;">
+                  LEADERSHIP, AWARDS &amp; COMMUNITY ENGAGEMENT:
+                </div>
+                <div class="font-mono" style="font-size: 0.80rem; color: var(--text-main); line-height: 1.55;">
+                  🏆 <strong>UTAR USSDC Platinum Award</strong> — 210 soft skills points achieved across leadership, communication, and professionalism.<br>
+                  🤝 <strong>UTAR CARE Community Project</strong> — 24 hours of voluntary community service (1 / 5 stars rating).
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Key Academic Coursework Grid (UTAR FICT Modules) -->
+        <div class="coursework-wrap">
+          <div class="coursework-head">
+            <div>
+              <span class="section-meta font-mono" style="font-size: 0.72rem; color: var(--accent-primary);">ACADEMIC CURRICULUM // CORE MODULES</span>
+              <h3 class="coursework-title">Key Information Systems Coursework</h3>
+            </div>
+            <span class="coursework-sub font-mono">UTAR FICT Curriculum</span>
+          </div>
+
+          <div class="coursework-grid">
+            
+            <div class="course-card">
+              <div class="course-code font-mono">UCCD3253</div>
+              <div class="course-name">Enterprise Systems &amp; ERP</div>
+              <p class="course-desc">Relational ERP architecture, supply chain operations, business process re-engineering, and ACID integrity.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCD1203</div>
+              <div class="course-name">Database Development &amp; SQL</div>
+              <p class="course-desc">Relational modeling, multi-table normalization, complex querying, constraints, and database management.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCB3133</div>
+              <div class="course-name">Business Analytics &amp; KPI</div>
+              <p class="course-desc">Descriptive &amp; predictive business analytics, executive Power BI dashboarding, and metric modeling.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCB3224</div>
+              <div class="course-name">Data Mining Techniques</div>
+              <p class="course-desc">Algorithmic classification, cluster segmentation, decision trees, anomaly detection, and data preparation.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCB3353</div>
+              <div class="course-name">Applied AI for Business</div>
+              <p class="course-desc">Applied machine learning workflows, predictive evaluation, feature engineering, and model interpretability.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCD2323</div>
+              <div class="course-name">Front End Web Development</div>
+              <p class="course-desc">Modern semantic HTML5, CSS3 Grid/Flexbox, JavaScript ES6+, DOM manipulation, and responsive UI design.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCB1223</div>
+              <div class="course-name">Rapid Application Dev (RAD)</div>
+              <p class="course-desc">Desktop client engineering with C#, XAML declarative UI, UWP event handling, and dynamic state arrays.</p>
+            </div>
+
+            <div class="course-card">
+              <div class="course-code font-mono">UCCN1223</div>
+              <div class="course-name">Cybersecurity &amp; IT Governance</div>
+              <p class="course-desc">Role-based access control (RBAC), network security principles, data protection policies, and compliance.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 2: INTERACTIVE SIMULATION & TELEMETRY LAB
+         ========================================================================= -->
+    <section class="lab-section section-boundary" id="simulation-lab">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">01 // INTERACTIVE EXPERIMENTATION BENCH</span>
+            <span class="meta-sub">REAL-TIME CLIENT-SIDE TELEMETRY</span>
+          </div>
+          <h2 class="section-title">Systems &amp; Analytics Simulation Lab</h2>
+          <p class="section-description">
+            Test and manipulate live mathematical simulations, risk prediction models, real-time data streaming pipelines, and application interfaces.
+          </p>
+        </div>
+
+        <!-- Simulator Multi-Tab Navigation -->
+        <div class="lab-tabs-bar" role="tablist" aria-label="Simulation Modes">
+          <button class="lab-tab active" data-tab="tab-ml-shap" role="tab" aria-selected="true">
+            <span class="tab-idx font-mono">01.</span>
+            <span class="tab-name">FYP // Loan ML &amp; SHAP Explainability</span>
+          </button>
+          <button class="lab-tab" data-tab="tab-stream-bi" role="tab" aria-selected="false">
+            <span class="tab-idx font-mono">02.</span>
+            <span class="tab-name">Talentbank // Data Influx &amp; Cleaning Stream</span>
+          </button>
+          <button class="lab-tab" data-tab="tab-cinema-grid" role="tab" aria-selected="false">
+            <span class="tab-idx font-mono">03.</span>
+            <span class="tab-name">ChungChungCinema // Interactive Seat Matrix</span>
+          </button>
+          <button class="lab-tab" data-tab="tab-resume-nlp" role="tab" aria-selected="false">
+            <span class="tab-idx font-mono">04.</span>
+            <span class="tab-name">RAG // 5-D Fit Radar &amp; Entity Parser</span>
+          </button>
+        </div>
+
+        <!-- SIMULATOR WORKSPACE CONTAINER -->
+        <div class="lab-workbench">
+          
+          <!-- ===================================================================
+               TAB 1: LOAN ELIGIBILITY & SHAP EXPLAINABILITY SIMULATOR (FYP)
+               =================================================================== -->
+          <div class="lab-panel active" id="tab-ml-shap" role="tabpanel">
+            <div class="panel-header-block">
+              <span class="panel-kicker font-mono">MODEL ARCHITECTURE: SCIKIT-LEARN + FASTAPI + SHAP / DiCE</span>
+              <h3 class="panel-headline">Explainable Loan Risk Scoring &amp; Counterfactual Recourse</h3>
+              <p class="panel-explainer">
+                Adjust applicant attributes below. The client-side decision engine re-computes approval probability in real time and renders dynamic SHAP feature contributions and actionable recourse advice.
+              </p>
+            </div>
+
+            <div class="sim-split-grid">
+              
+              <!-- Sliders & Inputs -->
+              <div class="sim-panel-box">
+                <h4 class="box-heading font-mono">APPLICANT INPUT PARAMETERS</h4>
+
+                <div class="sim-field">
+                  <div class="sim-field-head">
+                    <label for="inputIncome" class="field-label">Monthly Gross Income (RM)</label>
+                    <span class="field-val font-mono" id="valIncome">RM 6,500</span>
+                  </div>
+                  <input type="range" id="inputIncome" min="2000" max="25000" step="250" value="6500" class="custom-range">
+                  <div class="range-bounds font-mono"><span>RM 2,000</span><span>RM 25,000</span></div>
+                </div>
+
+                <div class="sim-field">
+                  <div class="sim-field-head">
+                    <label for="inputLoan" class="field-label">Requested Loan Principal (RM)</label>
+                    <span class="field-val font-mono" id="valLoan">RM 120,000</span>
+                  </div>
+                  <input type="range" id="inputLoan" min="10000" max="500000" step="5000" value="120000" class="custom-range">
+                  <div class="range-bounds font-mono"><span>RM 10,000</span><span>RM 500,000</span></div>
+                </div>
+
+                <div class="sim-field">
+                  <div class="sim-field-head">
+                    <label for="inputCredit" class="field-label">Credit Bureau Score (CCR)</label>
+                    <span class="field-val font-mono text-accent-gold" id="valCredit">715 / 850</span>
+                  </div>
+                  <input type="range" id="inputCredit" min="350" max="850" step="5" value="715" class="custom-range">
+                  <div class="range-bounds font-mono"><span>350 (Subprime)</span><span>850 (Prime)</span></div>
+                </div>
+
+                <div class="sim-field">
+                  <div class="sim-field-head">
+                    <label for="inputDTI" class="field-label">Debt-to-Income Ratio (DTI)</label>
+                    <span class="field-val font-mono text-accent-rose" id="valDTI">28%</span>
+                  </div>
+                  <input type="range" id="inputDTI" min="5" max="80" step="1" value="28" class="custom-range">
+                  <div class="range-bounds font-mono"><span>5% (Low Debt)</span><span>80% (Over-leveraged)</span></div>
+                </div>
+
+                <div class="sim-formula font-mono">
+                  Formula: $P(\text{approval}) = \sigma(\beta_0 + \beta_1 \cdot \text{Credit} + \beta_2 \cdot \frac{\text{Income}}{\text{Loan}} - \beta_3 \cdot \text{DTI})$
+                </div>
+              </div>
+
+              <!-- Reactive Output Card -->
+              <div class="sim-panel-box">
+                <div class="box-top font-mono">
+                  <span>INFERENCE TELEMETRY</span>
+                  <span class="status-indicator-live">● REAL-TIME</span>
+                </div>
+
+                <!-- Big Score Circular Gauge -->
+                <div class="gauge-card-cluster">
+                  <div class="circular-gauge-wrapper">
+                    <svg class="gauge-svg-element" viewBox="0 0 160 160">
+                      <circle class="gauge-track" cx="80" cy="80" r="68"></circle>
+                      <circle class="gauge-fill" id="gaugeBar" cx="80" cy="80" r="68" stroke-dasharray="427" stroke-dashoffset="120"></circle>
+                    </svg>
+                    <div class="gauge-center-content font-mono">
+                      <span class="gauge-score-value" id="probNumber">78%</span>
+                      <span class="gauge-score-label">APPROVAL RATE</span>
+                    </div>
+                  </div>
+
+                  <div class="decision-readout">
+                    <div class="decision-pill font-mono" id="decisionBadge">ELIGIBLE / APPROVED</div>
+                    <div class="decision-narrative" id="decisionDetail">
+                      Applicant demonstrates strong debt service capacity and favorable credit metrics.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic SHAP Bar Chart -->
+                <div class="shap-container">
+                  <div class="shap-head font-mono">SHAP VALUE FEATURE CONTRIBUTIONS (XAI)</div>
+                  
+                  <div class="shap-list">
+                    <div class="shap-entry">
+                      <span class="shap-lbl font-mono">Credit Score:</span>
+                      <div class="shap-track">
+                        <div class="shap-fill shap-positive" id="shapBarCredit" style="width: 75%;"></div>
+                      </div>
+                      <span class="shap-num font-mono text-accent-emerald" id="shapValCredit">+0.34</span>
+                    </div>
+
+                    <div class="shap-entry">
+                      <span class="shap-lbl font-mono">Income / Loan:</span>
+                      <div class="shap-track">
+                        <div class="shap-fill shap-positive" id="shapBarIncome" style="width: 58%;"></div>
+                      </div>
+                      <span class="shap-num font-mono text-accent-emerald" id="shapValIncome">+0.22</span>
+                    </div>
+
+                    <div class="shap-entry">
+                      <span class="shap-lbl font-mono">Debt-to-Income:</span>
+                      <div class="shap-track">
+                        <div class="shap-fill shap-negative" id="shapBarDTI" style="width: 42%;"></div>
+                      </div>
+                      <span class="shap-num font-mono text-accent-rose" id="shapValDTI">-0.16</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- DiCE Counterfactual Suggestion -->
+                <div class="dice-recourse-box">
+                  <span class="dice-badge font-mono">DiCE COUNTERFACTUAL RECOURSE ADVICE:</span>
+                  <p class="dice-narrative" id="diceAdvice">
+                    Maintaining current credit score above 700 and keeping total DTI under 35% preserves tier-1 lending eligibility.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- ===================================================================
+               TAB 2: TALENTBANK DATA STREAM & CLEANING SIMULATOR
+               =================================================================== -->
+          <div class="lab-panel" id="tab-stream-bi" role="tabpanel">
+            <div class="panel-header-block">
+              <span class="panel-kicker font-mono">DATA PIPELINE: SURVEY INGESTION + CLEANING + VALIDATION</span>
+              <h3 class="panel-headline">Talentbank Real-Time Data Pipeline &amp; Cleansing Stream</h3>
+              <p class="panel-explainer">
+                Simulating high-throughput career fair survey attendee ingestion, anomaly detection, deduplication, and structured SQL normalization developed during my internship at Talentbank.
+              </p>
+            </div>
+
+            <div class="stream-sim-body">
+              
+              <div class="stream-toolbar">
+                <div class="stream-tool">
+                  <label for="streamRate" class="font-mono text-accent-blue">Intake Rate:</label>
+                  <input type="range" id="streamRate" min="10" max="150" value="45" class="custom-range-mini">
+                  <span class="font-mono tool-val" id="streamRateVal">45 records/sec</span>
+                </div>
+
+                <div class="stream-tool">
+                  <label for="cleanStrictness" class="font-mono text-accent-gold">Cleanse Mode:</label>
+                  <select id="cleanStrictness" class="custom-select font-mono">
+                    <option value="strict">Strict (ACID &amp; Regex Check)</option>
+                    <option value="standard" selected>Standard Normalization</option>
+                    <option value="permissive">Permissive Logging</option>
+                  </select>
+                </div>
+
+                <div class="stream-buttons">
+                  <button class="btn-sm btn-ghost font-mono" id="btnPauseStream">Toggle Stream</button>
+                  <button class="btn-sm btn-ghost font-mono" id="btnFlushStream">Flush Buffer</button>
+                </div>
+              </div>
+
+              <!-- Stream Chart Canvas -->
+              <div class="canvas-chart-shell">
+                <div class="canvas-chart-legend font-mono">
+                  <span class="legend-chip"><i class="chip-color color-blue"></i> Influx Rate</span>
+                  <span class="legend-chip"><i class="chip-color color-emerald"></i> Cleaned &amp; Validated</span>
+                  <span class="legend-chip"><i class="chip-color color-rose"></i> Anomalies Filtered</span>
+                </div>
+                <canvas id="streamChartCanvas" width="900" height="220" class="data-canvas"></canvas>
+              </div>
+
+              <!-- Metrics Readout Grid -->
+              <div class="stream-readout-grid">
+                <div class="readout-card font-mono">
+                  <span class="r-label">TOTAL PROCESSED</span>
+                  <span class="r-value text-accent-blue" id="metricTotalRecords">14,290</span>
+                </div>
+                <div class="readout-card font-mono">
+                  <span class="r-label">DATA QUALITY INDEX</span>
+                  <span class="r-value text-accent-emerald" id="metricQualityIndex">98.4%</span>
+                </div>
+                <div class="readout-card font-mono">
+                  <span class="r-label">ANOMALIES PRUNED</span>
+                  <span class="r-value text-accent-rose" id="metricAnomalies">228</span>
+                </div>
+                <div class="readout-card font-mono">
+                  <span class="r-label">LATENCY THROUGHPUT</span>
+                  <span class="r-value text-accent-gold" id="metricLatency">14.2 ms</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- ===================================================================
+               TAB 3: CHUNGCHUNGCINEMA INTERACTIVE SEAT MATRIX
+               =================================================================== -->
+          <div class="lab-panel" id="tab-cinema-grid" role="tabpanel">
+            <div class="panel-header-block">
+              <span class="panel-kicker font-mono">C# UWP ARCHITECTURE: DYNAMIC STATE MATRIX</span>
+              <h3 class="panel-headline">Interactive Cinema Hall Seat Grid &amp; Reservation Flow</h3>
+              <p class="panel-explainer">
+                Click any available seat below to simulate the interactive seat selection and booking state transitions implemented in the C# UWP ChungChungCinema desktop booking system.
+              </p>
+            </div>
+
+            <div class="cinema-split-layout">
+              
+              <!-- Hall Grid -->
+              <div class="cinema-hall-box">
+                <div class="cinema-screen-container">
+                  <div class="cinema-screen-curve"></div>
+                  <span class="cinema-screen-caption font-mono">CINEMA SCREEN // HALL 01 (DOLBY ATMOS)</span>
+                </div>
+
+                <!-- 6 Rows (A-F) x 8 Columns (1-8) -->
+                <div class="seat-matrix-wrapper" id="cinemaSeatGrid">
+                  <!-- Dynamically rendered via script.js -->
+                </div>
+
+                <div class="seat-legend-row font-mono">
+                  <div class="legend-badge"><span class="seat-dot seat-dot-avail"></span> Available (RM 18)</div>
+                  <div class="legend-badge"><span class="seat-dot seat-dot-selected"></span> Selected</div>
+                  <div class="legend-badge"><span class="seat-dot seat-dot-booked"></span> Reserved / Booked</div>
+                </div>
+              </div>
+
+              <!-- Cart Summary -->
+              <div class="cinema-cart-box font-mono">
+                <div class="cart-box-header">
+                  <span>SESSION SUMMARY</span>
+                  <span class="text-accent-gold">ID: UWP-CHUNG-892</span>
+                </div>
+
+                <div class="cart-row">
+                  <span class="c-key">Movie:</span>
+                  <span class="c-val">Interstellar (IMAX 4K)</span>
+                </div>
+                <div class="cart-row">
+                  <span class="c-key">Showtime:</span>
+                  <span class="c-val">20:30 · Hall 01</span>
+                </div>
+                <div class="cart-row">
+                  <span class="c-key">Selected Seats:</span>
+                  <span class="c-val text-accent-blue" id="selectedSeatsLabel">None (Select seats)</span>
+                </div>
+                <div class="cart-row">
+                  <span class="c-key">Ticket Rate:</span>
+                  <span class="c-val">RM 18.00 / seat</span>
+                </div>
+
+                <div class="cart-line"></div>
+
+                <div class="cart-total-row">
+                  <span class="c-total-lbl">TOTAL PAYABLE:</span>
+                  <span class="c-total-num text-accent-gold" id="bookingTotalAmount">RM 0.00</span>
+                </div>
+
+                <button class="btn btn-primary btn-block font-mono" id="btnBookSeats" disabled>
+                  Simulate Reservation Confirmation
+                </button>
+                <button class="btn-sm btn-ghost btn-block font-mono" id="btnClearSeats" style="margin-top: 8px;">
+                  Reset Selection
+                </button>
+
+                <div class="cart-note">
+                  Interactive state array maintained in client memory. Demonstrates event-driven UI handling in C# UWP.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- ===================================================================
+               TAB 4: RAG INTELLIGENCE & 5-D CANDIDATE-JOB FIT RADAR ANALYZER
+               =================================================================== -->
+          <div class="lab-panel" id="tab-resume-nlp" role="tabpanel">
+            <div class="panel-header-block">
+              <span class="panel-kicker font-mono">RAG AI INTELLIGENCE: BM25 RETRIEVAL + 5-D FIT RADAR + ENTITY PARSER</span>
+              <h3 class="panel-headline">RAG Candidate-Job Fit 5-D Radar &amp; Document Intelligence</h3>
+              <p class="panel-explainer">
+                Interactive simulation of Max's RAG AI Resume Filter architecture. Benchmark candidate profiles against target job requisitions across 5 competency dimensions, dynamically weight hiring priorities, and inspect extracted document JSON payloads.
+              </p>
+            </div>
+
+            <!-- SECTION A: 5-D RADAR BENCH -->
+            <div class="radar-workbench-box">
+              
+              <!-- Control Ribbons: Profiles & Roles -->
+              <div class="radar-controls-strip font-mono">
+                <div class="radar-control-group">
+                  <span class="control-label">1. CANDIDATE PROFILE:</span>
+                  <div class="picker-chips" id="radarCandidateChips">
+                    <button class="picker-chip active" data-candidate="0">Profile A: Max Chung (Data &amp; IS)</button>
+                    <button class="picker-chip" data-candidate="1">Profile B: Sarah Chen (Full-Stack Dev)</button>
+                    <button class="picker-chip" data-candidate="2">Profile C: Jason Lim (IS Specialist)</button>
+                  </div>
+                </div>
+
+                <div class="radar-control-group">
+                  <span class="control-label">2. TARGET REQUISITION:</span>
+                  <div class="picker-chips" id="radarRoleChips">
+                    <button class="picker-chip active" data-role="0">Role 1: Data &amp; BI Analyst</button>
+                    <button class="picker-chip" data-role="1">Role 2: Full-Stack Engineer</button>
+                    <button class="picker-chip" data-role="2">Role 3: Enterprise Systems &amp; ERP</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Radar Display: Chart & Telemetry Sliders -->
+              <div class="radar-display-grid">
+                
+                <!-- Left: SVG Radar Canvas -->
+                <div class="radar-chart-card">
+                  <div class="radar-chart-head font-mono">
+                    <span class="radar-head-title">5-D COMPETENCY RADAR MATRIX</span>
+                    <div class="radar-legend">
+                      <span class="legend-item"><span class="legend-color legend-cand"></span> Candidate</span>
+                      <span class="legend-item"><span class="legend-color legend-target"></span> Target Requisition</span>
+                    </div>
+                  </div>
+
+                  <div class="radar-svg-container" id="radarSvgWrapper">
+                    <svg id="radarSvg" class="radar-svg" viewBox="0 0 380 340" aria-label="Interactive 5-D Competency Radar Chart">
+                      <!-- Rendered dynamically via script.js -->
+                    </svg>
+                    <!-- Floating interactive hover tooltip -->
+                    <div class="radar-hover-tooltip font-mono" id="radarTooltip" style="display:none;"></div>
+                  </div>
+
+                  <div class="radar-chart-foot font-mono">
+                    <span class="foot-hint">💡 Hover over any vertex circle to inspect score breakdown &amp; keyword signals</span>
+                  </div>
+                </div>
+
+                <!-- Right: Telemetry & Weight Sliders -->
+                <div class="radar-telemetry-card">
+                  
+                  <!-- Match Header -->
+                  <div class="radar-score-banner font-mono">
+                    <div class="score-display-block">
+                      <span class="score-caption">HYBRID MATCH INDEX</span>
+                      <div class="score-number-row">
+                        <span class="score-big" id="radarOverallScore">94.8%</span>
+                        <span class="status-pill status-pill-primary" id="radarTierBadge">TIER 1 // STRONG MATCH</span>
+                      </div>
+                    </div>
+                    <button class="btn-sm btn-ghost font-mono" id="btnRunVectorScan" title="Simulate BM25 dense hybrid vector retrieval">
+                      ⚡ Recalculate Vectors
+                    </button>
+                  </div>
+
+                  <p class="radar-summary-note font-mono" id="radarMatchSummary">
+                    Candidate exceeds target benchmarks on 4 of 5 competency dimensions with strong domain alignment.
+                  </p>
+
+                  <!-- Weight Tuning Sliders -->
+                  <div class="radar-weights-section">
+                    <div class="weights-head font-mono">
+                      <span>DIMENSION WEIGHT ALLOCATION</span>
+                      <button class="btn-reset-weights font-mono" id="btnResetWeights">Reset Weights ↺</button>
+                    </div>
+
+                    <div class="weight-sliders-list font-mono">
+                      <div class="weight-slider-row">
+                        <div class="weight-slider-labels">
+                          <span class="w-name">Data &amp; Analytics Rigor</span>
+                          <span class="w-val" id="weightVal0">35%</span>
+                        </div>
+                        <input type="range" class="studio-slider" id="weightSlider0" min="5" max="60" value="35">
+                      </div>
+
+                      <div class="weight-slider-row">
+                        <div class="weight-slider-labels">
+                          <span class="w-name">Full-Stack SWE &amp; Architecture</span>
+                          <span class="w-val" id="weightVal1">20%</span>
+                        </div>
+                        <input type="range" class="studio-slider" id="weightSlider1" min="5" max="60" value="20">
+                      </div>
+
+                      <div class="weight-slider-row">
+                        <div class="weight-slider-labels">
+                          <span class="w-name">Domain &amp; ERP Workflows</span>
+                          <span class="w-val" id="weightVal2">20%</span>
+                        </div>
+                        <input type="range" class="studio-slider" id="weightSlider2" min="5" max="60" value="20">
+                      </div>
+
+                      <div class="weight-slider-row">
+                        <div class="weight-slider-labels">
+                          <span class="w-name">Academic Merit &amp; Theory</span>
+                          <span class="w-val" id="weightVal3">10%</span>
+                        </div>
+                        <input type="range" class="studio-slider" id="weightSlider3" min="5" max="60" value="10">
+                      </div>
+
+                      <div class="weight-slider-row">
+                        <div class="weight-slider-labels">
+                          <span class="w-name">Leadership &amp; Soft Skills (USSDC)</span>
+                          <span class="w-val" id="weightVal4">15%</span>
+                        </div>
+                        <input type="range" class="studio-slider" id="weightSlider4" min="5" max="60" value="15">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Key Keyword Signals Match Chips -->
+                  <div class="radar-keywords-box font-mono">
+                    <span class="keywords-label">KEYWORD SIGNALS DETECTED:</span>
+                    <div class="keywords-chips-row" id="radarKeywordsRow">
+                      <!-- Rendered dynamically -->
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- SECTION B: DOCUMENT TOKENIZATION & JSON EXTRACTION -->
+            <div class="parser-subbench">
+              <div class="subbench-head font-mono">
+                <span class="subbench-title">STAGE 02 // MULTI-COLUMN DOCUMENT INGEST &amp; JSON NORMALIZATION</span>
+                <span class="subbench-tag">PyMuPDF (fitz) + NFKC REGEX</span>
+              </div>
+
+              <div class="sim-split-grid">
+                
+                <!-- Input Column -->
+                <div class="parser-column">
+                  <div class="doc-viewer-box">
+                    <div class="doc-viewer-head font-mono">
+                      <span>MOCK DOCUMENT SOURCE (.PDF INGEST)</span>
+                      <button class="btn-run-parser font-mono" id="btnRunParser">▶ Re-Run Extraction</button>
+                    </div>
+                    <pre class="doc-viewer-code font-mono" id="rawDocText">Loading candidate document text...</pre>
+                  </div>
+                </div>
+
+                <!-- Output Column -->
+                <div class="parser-column">
+                  <div class="doc-viewer-head font-mono">
+                    <span>STRUCTURED ENTITIES EXTRACTED</span>
+                    <span class="status-pill status-pill-primary" id="parserStatusBadge">PARSED 100%</span>
+                  </div>
+
+                  <div class="entity-list-box" id="entityDisplayBox">
+                    <!-- Rendered dynamically via script.js -->
+                  </div>
+
+                  <div class="json-viewer-box">
+                    <span class="json-viewer-label font-mono">EXTRACTED JSON PAYLOAD:</span>
+                    <pre class="json-viewer-code font-mono" id="jsonPayloadPreview">{}</pre>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================================================
+         SECTION 3: SELECTED PROJECTS (ALL 7 PROJECTS INCLUDING THIS WEBSITE)
+         ========================================================================= -->
+    <section class="projects-section section-boundary" id="projects">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">02 // PORTFOLIO CODEBASES</span>
+            <span class="meta-sub">8 PRODUCTION &amp; ACADEMIC BUILDS</span>
+          </div>
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-subtext">
+            Architectural breakdowns of machine learning systems, enterprise software, desktop AI utilities, practical data applications, and zero-dependency web engineering.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="project-filter-strip font-mono" role="tablist">
+          <button class="filter-chip active" data-filter="all">All Projects (8)</button>
+          <button class="filter-chip" data-filter="fyp">Final Year Project (1)</button>
+          <button class="filter-chip" data-filter="web-lab">Web &amp; Systems (1)</button>
+          <button class="filter-chip" data-filter="practical">Practical Tools (4)</button>
+          <button class="filter-chip" data-filter="academic">Academic Projects (2)</button>
+        </div>
+
+        <div class="projects-grid-stack">
+
+          <!-- PROJECT 01: FYP LOAN PREDICTION -->
+          <article class="project-card" data-category="fyp">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-gold">FINAL YEAR PROJECT // THESIS</span>
+              <span class="card-index">01 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">Smart-Lender: Explainable Loan Eligibility Prediction</h3>
+                <p class="card-description">
+                  A machine learning-based lending intelligence application engineered with Laravel 12, FastAPI, and calibrated XGBoost. Integrates Explainable AI (SHAP &amp; DiCE) and human-in-the-loop (HITL) review guardrails to provide transparent credit default risk scoring, counterfactual recourse, and automated policy routing.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">SYSTEM ARCHITECTURE &amp; SAFEGUARDS:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Laravel 12 Application Layer:</strong> Authenticated role-based intake (Applicant, Staff, Admin) with AES-256 data encryption and ClamAV document scanning.</li>
+                    <li><strong>Asynchronous FastAPI Service:</strong> High-throughput Python microservice delivering real-time default probability scoring and OOD bounds validation in &lt;45ms.</li>
+                    <li><strong>Calibrated XGBoost Model:</strong> Isotonic probability calibration with training-fold SMOTE, trained on 58,641 cleaned credit records across 11 financial features.</li>
+                    <li><strong>Explainable AI &amp; Counterfactuals:</strong> Local SHAP feature attribution and DiCE actionable recourse with a 75% confidence threshold for human staff review.</li>
+                  </ul>
+                </div>
+
+                <div class="card-editable-box font-mono">
+                  <span class="editable-lbl">EMPIRICAL BENCHMARK (UNTOUCHED TEST SET N = 8,797):</span>
+                  <p class="editable-txt" style="color: var(--text-main); line-height: 1.6;">
+                    ROC-AUC: <strong>0.9518</strong> · PR-AUC: <strong>0.8509</strong> · Accuracy: <strong>90.85%</strong> · Default Recall: <strong>84.27%</strong> · F1 Score (at τ=0.20): <strong>0.7238</strong> · Brier Score: <strong>0.0417</strong>
+                  </p>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">Laravel 12</span>
+                  <span class="tag-item">FastAPI</span>
+                  <span class="tag-item">Calibrated XGBoost</span>
+                  <span class="tag-item">SHAP &amp; DiCE (XAI)</span>
+                  <span class="tag-item">MySQL</span>
+                  <span class="tag-item">HITL Workflow</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="#simulation-lab">
+                    Explore Architecture <span class="arrow">↓</span>
+                  </a>
+                  <a class="btn-sm btn-primary font-mono" href="#simulation-lab">
+                    Run Live Simulator ↑
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="smart-lender">Inspect Spec ⚙</button>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-loan-prediction.svg" alt="Smart-Lender Loan Eligibility Prediction Architecture with Calibrated XGBoost and SHAP XAI" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 01: Dual-service architecture with calibrated XGBoost, SHAP/DiCE XAI, and HITL governance.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 02: PERSONAL PORTFOLIO & INTERACTIVE LAB (NEW FEATURED PROJECT) -->
+          <article class="project-card" data-category="web-lab">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-blue">WEB SYSTEMS &amp; SIMULATION LAB</span>
+              <span class="card-index">02 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">Personal Portfolio &amp; Interactive Systems Lab</h3>
+                <p class="card-description">
+                  A high-performance, zero-dependency engineering portfolio and interactive simulation lab. Built with pure vanilla HTML5, modern CSS3 with dual light/dark themes, and reactive JavaScript to deliver scholarly visual authority and real-time mathematical experimentation.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">TECHNICAL HIGHLIGHTS:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Dual Theme System:</strong> Flawless White and Black themes with CSS custom properties and instant theme switching.</li>
+                    <li><strong>0-Dependency Architecture:</strong> Zero frameworks or bundle overhead, achieving sub-50ms Time-to-First-Byte and 100/100 Lighthouse performance.</li>
+                    <li><strong>Client-Side Telemetry Engine:</strong> Embedded math simulators computing SHAP values, stream charts, and seat state arrays in real-time.</li>
+                    <li><strong>Autonomous Developer CLI Terminal:</strong> Interactive command-line dossier explorer with keyboard shortcuts and instant pills.</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">HTML5</span>
+                  <span class="tag-item">CSS3 (Tokens &amp; Grid)</span>
+                  <span class="tag-item">Vanilla JavaScript</span>
+                  <span class="tag-item">Canvas 2D</span>
+                  <span class="tag-item">GitHub Pages</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="https://github.com/maxbrandon1019" target="_blank" rel="noreferrer">
+                    GitHub Profile <span class="arrow">↗</span>
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="portfolio">Inspect Spec ⚙</button>
+                  <span class="self-tag font-mono text-accent-emerald">● Currently Active in Browser</span>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-portfolio-system.svg" alt="Portfolio System Architecture & 100/100 Lighthouse Telemetry" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 02: Zero-dependency performance telemetry and modular architecture.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 03: MAX-ERP (FULL-STACK CLOUD ENTERPRISE) -->
+          <article class="project-card" data-category="practical">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-emerald">PRACTICAL DEVELOPMENT // CLOUD ENTERPRISE</span>
+              <span class="card-index">03 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">Max ERP — Cloud Enterprise Management Suite</h3>
+                <p class="card-description">
+                  A modern, modular enterprise resource planning suite engineered with React 18, TypeScript, TailwindCSS, Firebase Firestore, and Bun. Integrates inventory control, procurement spend analytics, factory production insights, and an autonomous AI copilot for operational intelligence.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">CORE RESPONSIBILITIES &amp; IMPLEMENTATION:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Procurement &amp; Spend Analytics:</strong> Engineered dynamic spend curves and budget variance tracking (<code class="font-mono">ProcurementSpendChart.tsx</code>).</li>
+                    <li><strong>Production &amp; Activity Telemetry:</strong> Built live factory health gauges and event density heatmaps (<code class="font-mono">ActivityHeatmap.tsx</code> &amp; <code class="font-mono">ProductionInsights.tsx</code>).</li>
+                    <li><strong>Autonomous AI Copilot:</strong> Integrated contextual LLM assistance (<code class="font-mono">AIAssistant.tsx</code>) to detect stock anomalies and auto-draft supplier purchase requisitions.</li>
+                    <li><strong>Audit Stream &amp; Governance:</strong> Implemented immutable role-based audit trail tracking with Firestore listeners (<code class="font-mono">AuditContext.tsx</code>).</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">React 18</span>
+                  <span class="tag-item">TypeScript</span>
+                  <span class="tag-item">TailwindCSS</span>
+                  <span class="tag-item">Firebase Firestore</span>
+                  <span class="tag-item">Bun Runtime</span>
+                  <span class="tag-item">AI Copilot</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="https://github.com/maxbrandon1019/Max-ERP" target="_blank" rel="noreferrer">
+                    GitHub Repository <span class="arrow">↗</span>
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="max-erp">Inspect Spec ⚙</button>
+                  <span class="card-foot-note font-mono">github.com/maxbrandon1019/Max-ERP</span>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-erp.svg" alt="Max ERP Dashboard with Procurement Spend, Activity Heatmap and AI Copilot" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 03: Cloud enterprise suite with live telemetry and autonomous AI assistance.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 04: KATIE LOCAL AI PET (PRACTICAL) -->
+          <article class="project-card" data-category="practical">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-emerald">PRACTICAL DEVELOPMENT // ELECTRON &amp; LOCAL LLM</span>
+              <span class="card-index">04 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">Katie Local AI Pet: Always-On-Top Desktop Companion</h3>
+                <p class="card-description">
+                  An animated, always-on-top desktop AI companion engineered with Electron 44, Node.js, and Ollama local streaming APIs. Features 11 custom pixel SVG characters led by Katie the mint kitty, painted-sprite transparent hitboxes, local file backpack code reviews, habit timers ("Care for Max"), and 100% offline privacy with zero cloud telemetry.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">SUBSYSTEMS &amp; DESKTOP ARCHITECTURE:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Transparent Frameless Window &amp; Painted Hitboxes:</strong> Tiny 160×150 transparent viewport with painted-sprite physics—transparent corners pass clicks through to Windows while the visible sprite remains draggable.</li>
+                    <li><strong>Local Ollama Streaming Engine:</strong> Direct streaming API integration supporting local models (Llama 3, Mistral, Phi-3) with sub-20ms token responses and multi-pet council routing.</li>
+                    <li><strong>Code Backpack &amp; Local Tools:</strong> Drag-and-drop plain-text and code file explainer, clipboard assistant, habit break alerts, and local JSON backup/restore.</li>
+                    <li><strong>Pixel SVG Animation &amp; Audio:</strong> Multi-pet sprite states (blinking, breathing, listening head-tilts, dances) and bundled Web Audio piano recital mode.</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">Electron 44</span>
+                  <span class="tag-item">Node.js (v22+)</span>
+                  <span class="tag-item">Ollama (Local LLM)</span>
+                  <span class="tag-item">Pixel SVG Sprites</span>
+                  <span class="tag-item">Painted Hitboxes</span>
+                  <span class="tag-item">Local-First Architecture</span>
+                </div>
+
+                <div class="card-action-row">
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="katie-ai-pet">Inspect Spec ⚙</button>
+                  <span class="self-tag font-mono text-accent-emerald">● Offline Desktop Companion</span>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-ai-pet.svg" alt="Katie Local AI Pet Desktop Companion Architecture with Electron and Local Ollama Streaming" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 04: Transparent Electron companion, painted-sprite hitbox pass-through, and local Ollama streaming.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 05: RAG AI RESUME FILTER (PRACTICAL) -->
+          <article class="project-card" data-category="practical">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-emerald">PRACTICAL DEVELOPMENT // RAG &amp; RADAR ANALYTICS</span>
+              <span class="card-index">05 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">RAG AI-Powered Resume Filter &amp; Candidate Intelligence</h3>
+                <p class="card-description">
+                  An end-to-end Retrieval-Augmented Generation (RAG) candidate screening system engineered with Python 3.10+, PyMuPDF, and Streamlit. Employs multi-column layout-aware text parsing, hybrid dense vector + BM25 Okapi retrieval, 5-dimension SVG radar fit analytics, head-to-head candidate matrices, and 1-click PII anonymization.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">PIPELINE ARCHITECTURE &amp; CAPABILITIES:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Layout-Aware PyMuPDF Parser:</strong> Gutter-aware vertical column sequencing, NFKC ligature normalization (\ufb01 &rarr; fi), and multimodal Gemini Vision OCR recovery for scanned PDFs.</li>
+                    <li><strong>Hybrid Dense + Sparse (BM25) Retrieval:</strong> Combines semantic vector cosine similarity with BM25 Okapi keyword search and Cross-Encoder re-ranking.</li>
+                    <li><strong>Explainable Radar Fit Analytics:</strong> Dynamic 5-dimensional SVG radar graphs mapping Technical, Experience, Education, and Overall qualification scores (0–100).</li>
+                    <li><strong>Head-to-Head Candidate Matrix &amp; PII Masking:</strong> Side-by-side comparison matrix with automated skill differential and 1-click PII anonymization.</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">Python 3.10+</span>
+                  <span class="tag-item">PyMuPDF (fitz)</span>
+                  <span class="tag-item">BM25 Hybrid RAG</span>
+                  <span class="tag-item">SVG Radar Charts</span>
+                  <span class="tag-item">Streamlit</span>
+                  <span class="tag-item">Docker</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="https://github.com/maxbrandon1019/max-AI-resume-filter" target="_blank" rel="noreferrer">
+                    GitHub Repository <span class="arrow">↗</span>
+                  </a>
+                  <a class="btn-sm btn-secondary font-mono" href="#simulation-lab">
+                    Try Parser Demo ↑
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="rag-resume">Inspect Spec ⚙</button>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-rag-resume.svg" alt="RAG Resume Filter Pipeline, Vector Cosine Scoring and Candidate Report" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 05: Semantic RAG retrieval pipeline, vector cosine scoring, and candidate gap report.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 06: PERSONAL FINANCE TRACKER (PRACTICAL) -->
+          <article class="project-card" data-category="practical">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-emerald">PRACTICAL DEVELOPMENT // LARAVEL &amp; MYSQL</span>
+              <span class="card-index">06 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">Personal Finance Tracker &amp; Cashflow Intelligence</h3>
+                <p class="card-description">
+                  A full-stack personal budgeting and financial management platform engineered with Laravel, PHP, MySQL, Eloquent ORM, and TailwindCSS. Empowers users with category-specific spending caps, dynamic income vs. expense cashflow analytics, and milestone progress tracking for multi-month financial goals.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">TECHNICAL IMPLEMENTATION:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Relational Financial Schema:</strong> Architected normalized relational models for incomes, expenses, categories, monthly budgets, and goal contributions with Eloquent ORM.</li>
+                    <li><strong>Budget Caps &amp; Surplus Math:</strong> Engineered monthly category spending ceilings (<code class="font-mono">MonthlyBudget.php</code>) with real-time budget exhaustion indicators and cashflow surplus calculations.</li>
+                    <li><strong>Financial Goal Milestones:</strong> Built goal contribution tracking (<code class="font-mono">FinancialGoal.php</code> &amp; <code class="font-mono">GoalContribution.php</code>) with milestone progress bars and projected completion dates.</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">Laravel 11</span>
+                  <span class="tag-item">PHP 8.2</span>
+                  <span class="tag-item">MySQL Database</span>
+                  <span class="tag-item">Eloquent ORM</span>
+                  <span class="tag-item">TailwindCSS</span>
+                  <span class="tag-item">Vite.js</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="https://github.com/maxbrandon1019/Personal-Finance-Tracker-Web-App" target="_blank" rel="noreferrer">
+                    GitHub Repository <span class="arrow">↗</span>
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="finance-tracker">Inspect Spec ⚙</button>
+                  <span class="card-foot-note font-mono">Personal-Finance-Tracker-Web-App</span>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-finance-tracker.svg" alt="Personal Finance Tracker Budget Limits, Cashflow Trend and Financial Goals" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 06: Categorical spending limits, cashflow streams, and savings goal milestones.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 07: TECHZONE E-COMMERCE SYSTEM (ACADEMIC) -->
+          <article class="project-card" data-category="academic">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-purple">COURSEWORK PROJECT // FRONT-END WEB DEV</span>
+              <span class="card-index">07 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">Techzone E-Commerce Storefront &amp; Cart Engine</h3>
+                <p class="card-description">
+                  A modern, responsive e-commerce storefront and client-side transaction system developed for UCCD2323 Front End Web Development. Features dynamic product filtering, real-time cart manipulation, discount voucher calculation, and persistent checkout session handling.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">DEVELOPMENT HIGHLIGHTS:</h4>
+                  <ul class="subblock-bullets">
+                    <li><strong>Product Catalog &amp; Category Filters:</strong> Engineered responsive grid displays for hardware, laptops, phones, and peripherals with Bootstrap 5.3 and DOM script filtering.</li>
+                    <li><strong>Client-Side Shopping Cart (<code class="font-mono">cart.js</code>):</strong> Implemented real-time item quantity increment/decrement, dynamic subtotal math, and promo voucher discount verification (<code class="font-mono">TECH10</code> for 10% off).</li>
+                    <li><strong>Multi-Step Checkout &amp; State Persistence:</strong> Built shipping address form validation, flat-rate shipping calculation, and persistent order history logging via HTML5 LocalStorage API.</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">HTML5</span>
+                  <span class="tag-item">CSS3</span>
+                  <span class="tag-item">Bootstrap 5.3</span>
+                  <span class="tag-item">JavaScript (ES6+)</span>
+                  <span class="tag-item">LocalStorage API</span>
+                  <span class="tag-item">FEWD (UCCD2323)</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="https://github.com/maxbrandon1019/techzone-fewd" target="_blank" rel="noreferrer">
+                    GitHub Repository <span class="arrow">↗</span>
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="techzone">Inspect Spec ⚙</button>
+                  <span class="card-foot-note font-mono">techzone-fewd</span>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-techzone.svg" alt="Techzone E-Commerce System Storefront, Product Catalog and Cart Engine" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 07: Responsive Bootstrap storefront with client-side cart and voucher engine.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- PROJECT 08: CHUNGCHUNGCINEMA MOVIE BOOKING SYSTEM (ACADEMIC) -->
+          <article class="project-card" data-category="academic">
+            <div class="card-topbar font-mono">
+              <span class="card-pill pill-purple">ACADEMIC PROJECT // C# UWP</span>
+              <span class="card-index">08 / 08</span>
+            </div>
+
+            <div class="card-content-grid">
+              <div class="card-main-info">
+                <h3 class="card-project-title">ChungChungCinema Movie Booking System</h3>
+                <p class="card-description">
+                  A movie booking desktop application developed with C# and Universal Windows Platform (UWP) to explore event-driven architecture, auditorium seat matrices, and concession ticket workflows.
+                </p>
+
+                <div class="card-subblock">
+                  <h4 class="subblock-heading font-mono">IMPLEMENTATION FOCUS:</h4>
+                  <ul class="subblock-bullets">
+                    <li>Constructed an interactive desktop application client using C# and Universal Windows Platform (UWP) for coursework UCCB1223.</li>
+                    <li>Implemented <code class="font-mono">SeatsPage.xaml</code> with venue dropdowns, auditorium screen curves, and color-coded seat state arrays (Available, VIP Gold, Occupied).</li>
+                    <li>Engineered F&amp;B concession cart workflows, showtime scheduling, and automated receipt computation with SST tax calculation.</li>
+                  </ul>
+                </div>
+
+                <div class="tag-row font-mono">
+                  <span class="tag-item">C#</span>
+                  <span class="tag-item">UWP (Universal Windows Platform)</span>
+                  <span class="tag-item">XAML</span>
+                  <span class="tag-item">Desktop Engineering</span>
+                </div>
+
+                <div class="card-action-row">
+                  <a class="btn-sm btn-ghost font-mono" href="https://github.com/maxbrandon1019/ChungChungCinema-App" target="_blank" rel="noreferrer">
+                    GitHub Repository <span class="arrow">↗</span>
+                  </a>
+                  <a class="btn-sm btn-secondary font-mono" href="#simulation-lab">
+                    Test Seat Matrix Sim ↑
+                  </a>
+                  <button type="button" class="btn-sm btn-inspect-spec font-mono" data-project="cinema-booking">Inspect Spec ⚙</button>
+                </div>
+              </div>
+
+              <div class="card-visual-slot">
+                <figure class="card-figure">
+                  <img src="assets/images/project-cinema-booking.svg" alt="ChungChungCinema Seat Selection Diagram and Concessions Cart" class="card-img" loading="lazy">
+                  <figcaption class="card-caption font-mono">FIG 08: C# UWP client with dynamic seat state array, VIP tiers, and concessions cart.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================================================
+         SECTION 4: PROFESSIONAL EXPERIENCE
+         ========================================================================= -->
+    <section class="experience-section section-boundary" id="experience">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">03 // PRACTICAL CONTRIBUTIONS</span>
+            <span class="meta-sub">INDUSTRY ENGAGEMENT</span>
+          </div>
+          <h2 class="section-title">Professional Experience</h2>
+          <p class="section-subtext">
+            Actual practical responsibilities, database engineering, and analytical contributions during industry internship.
+          </p>
+        </div>
+
+        <div class="experience-card">
+          
+          <div class="exp-top-row">
+            <div class="exp-title-stack">
+              <span class="status-pill status-pill-primary font-mono">INTERNSHIP APPOINTMENT</span>
+              <h3 class="exp-job-title">Data Analyst Intern</h3>
+              <div class="exp-employer">Talentbank</div>
+            </div>
+            <div class="exp-date-stack font-mono">
+              <div class="exp-dates">19 OCT 2026 – 16 JAN 2027</div>
+              <div class="exp-location">📍 Sri Hartamas, Kuala Lumpur, Malaysia</div>
+            </div>
+          </div>
+
+          <p class="exp-intro">
+            Working on practical data-related and technology projects, gaining exposure to database management, data preparation, dashboard development and web-based solutions.
+          </p>
+
+          <!-- 5 Structured Contribution Cards -->
+          <div class="contrib-grid">
+            
+            <div class="contrib-tile">
+              <div class="contrib-tile-head font-mono">
+                <span class="tile-number">01</span>
+                <span class="tile-label">Database Development</span>
+              </div>
+              <ul class="tile-bullets">
+                <li>Created and structured relational database instances.</li>
+                <li>Inserted, organized, and indexed cleaned operational data.</li>
+                <li>Executed SQL queries and maintained database integrity.</li>
+              </ul>
+            </div>
+
+            <div class="contrib-tile">
+              <div class="contrib-tile-head font-mono">
+                <span class="tile-number">02</span>
+                <span class="tile-label">Data Cleaning &amp; Preparation</span>
+              </div>
+              <ul class="tile-bullets">
+                <li>Cleaned raw datasets from career fair responses and survey forms.</li>
+                <li>Identified null anomalies, duplicates, and inconsistent formatting.</li>
+                <li>Prepared reliable, structured datasets for business reporting.</li>
+              </ul>
+            </div>
+
+            <div class="contrib-tile">
+              <div class="contrib-tile-head font-mono">
+                <span class="tile-number">03</span>
+                <span class="tile-label">Customisable Forms Workspace</span>
+              </div>
+              <ul class="tile-bullets">
+                <li>Developed a dynamic forms workspace directly connected to SQL tables.</li>
+                <li>Implemented flexible fields for structured respondent intake.</li>
+                <li>Explored dashboard analytics inspired by Power BI &amp; Google Forms.</li>
+              </ul>
+            </div>
+
+            <div class="contrib-tile">
+              <div class="contrib-tile-head font-mono">
+                <span class="tile-number">04</span>
+                <span class="tile-label">PDF Resume Reader</span>
+              </div>
+              <ul class="tile-bullets">
+                <li>Developed a practical PDF document parsing utility.</li>
+                <li>Extracted structured candidate attributes from unstructured resumes.</li>
+                <li>Explored automated document processing to accelerate recruitment review.</li>
+              </ul>
+            </div>
+
+            <div class="contrib-tile contrib-tile-wide">
+              <div class="contrib-tile-head font-mono">
+                <span class="tile-number">05</span>
+                <span class="tile-label">Data Analytics &amp; KPI Reporting</span>
+              </div>
+              <ul class="tile-bullets">
+                <li>Gained practical exposure to executive KPI tracking, operational metrics, and data visualization.</li>
+                <li>Assisted with dashboard creation and structured reporting for cross-departmental reviews.</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="exp-skills-row font-mono">
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Data Cleansing</span>
+            <span class="skill-tag">Python Regex</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">KPI Visualisation</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================================================
+         SECTION 4B: VALUE PROPOSITION (WHAT I BRING TO YOUR TEAM)
+         ========================================================================= -->
+    <section class="value-section section-boundary" id="value-proposition">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">04 // STRATEGIC VALUE</span>
+            <span class="meta-sub">WHY WORK WITH ME</span>
+          </div>
+          <h2 class="section-title">What I Bring to Your Team</h2>
+          <p class="section-subtext">
+            A synthesis of commercial business understanding, autonomous full-stack execution across 8 deployed systems, empirical data discipline, and verified leadership.
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <!-- Card 1: Domain Translation -->
+          <div class="value-card">
+            <div class="value-card-top font-mono">
+              <span class="value-card-badge text-accent-blue">01 // DOMAIN TRANSLATION</span>
+              <span class="value-card-num">BUSINESS &amp; TECH</span>
+            </div>
+            <h3 class="value-card-title">Bridging Commercial Workflows &amp; Scalable Systems</h3>
+            <p class="value-card-desc">
+              With an academic background in Information Systems (Digital Economy Technology) and Enterprise Systems (ERP), I don't build software in a vacuum. I analyze operational workflows, compliance needs (audit trails, HITL approval, tax rules), and ROI to design maintainable, business-driven architectures.
+            </p>
+            <div class="value-card-tags font-mono">
+              <span class="value-tag">ERP &amp; Systems Architecture</span>
+              <span class="value-tag">Business Process Modeling</span>
+              <span class="value-tag">FinTech &amp; Governance</span>
+              <span class="value-tag">Stakeholder Translation</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Autonomous Delivery -->
+          <div class="value-card">
+            <div class="value-card-top font-mono">
+              <span class="value-card-badge text-accent-emerald">02 // EXECUTION &amp; DELIVERY</span>
+              <span class="value-card-num">8 SHIPPED BUILDS</span>
+            </div>
+            <h3 class="value-card-title">Autonomous Builder Across 8 Diverse Stacks</h3>
+            <p class="value-card-desc">
+              Proven ability to independently design, code, and deploy functional software. From asynchronous FastAPI microservices and Electron 44 desktop clients with local LLM streaming, to React 18/Bun cloud platforms and Laravel 11/MySQL financial backends, I ramp up on new technologies rapidly and deliver working software.
+            </p>
+            <div class="value-card-tags font-mono">
+              <span class="value-tag">FastAPI Microservices</span>
+              <span class="value-tag">Electron 44 &amp; Local AI</span>
+              <span class="value-tag">React 18 &amp; Bun</span>
+              <span class="value-tag">Laravel 11 &amp; MySQL</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Empirical Data Rigor -->
+          <div class="value-card">
+            <div class="value-card-top font-mono">
+              <span class="value-card-badge text-accent-gold">03 // ANALYTICS &amp; XAI</span>
+              <span class="value-card-num">INDUSTRY TESTED</span>
+            </div>
+            <h3 class="value-card-title">Practical Data Discipline &amp; Explainable AI</h3>
+            <p class="value-card-desc">
+              Hands-on corporate data experience from my Talentbank internship (cleaning large-scale career fair survey data, database engineering, BI KPI dashboards) combined with rigorous machine learning modeling (Isotonic calibrated XGBoost, SHAP feature attributions, and hybrid BM25 RAG pipelines).
+            </p>
+            <div class="value-card-tags font-mono">
+              <span class="value-tag">Data Cleaning &amp; SQL</span>
+              <span class="value-tag">Calibrated XGBoost (0.9518 AUC)</span>
+              <span class="value-tag">SHAP &amp; DiCE (XAI)</span>
+              <span class="value-tag">PyMuPDF Layout RAG</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Leadership & Collaboration -->
+          <div class="value-card">
+            <div class="value-card-top font-mono">
+              <span class="value-card-badge text-accent-purple">04 // LEADERSHIP &amp; MATURITY</span>
+              <span class="value-card-num">PLATINUM STANDING</span>
+            </div>
+            <h3 class="value-card-title">USSDC Platinum Award &amp; High-Trust Collaboration</h3>
+            <p class="value-card-desc">
+              Recipient of the prestigious UTAR Soft Skills Development Certificate (USSDC) Platinum Award with 210 validated points across leadership, complex communication, critical thinking, and emotional intelligence, alongside 24 hours of dedicated civic service (UTAR CARE). Dependable, teachable, and team-oriented.
+            </p>
+            <div class="value-card-tags font-mono">
+              <span class="value-tag">USSDC Platinum (210 Pts)</span>
+              <span class="value-tag">UTAR CARE Community Project</span>
+              <span class="value-tag">Emotional Intelligence</span>
+              <span class="value-tag">Clear Technical Communication</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================================================
+         SECTION 5: ACADEMIC CAPABILITIES & DOMAINS
+         ========================================================================= -->
+    <section class="skills-section section-boundary" id="skills">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">05 // FORMAL COMPETENCIES</span>
+            <span class="meta-sub">AREAS OF ACTIVE STUDY</span>
+          </div>
+          <h2 class="section-title">Technical Capabilities &amp; Academics</h2>
+          <p class="section-subtext">
+            Organised by technological domain. Presenting areas of active coursework exposure and continual development.
+          </p>
+        </div>
+
+        <div class="skills-split-container">
+          
+          <!-- Left: Formal Education Card -->
+          <div class="education-card">
+            <div class="status-pill status-pill-primary font-mono">ACADEMIC CREDENTIAL</div>
+            <h3 class="edu-degree-title">Bachelor of Information Systems (Honours) Digital Economy Technology</h3>
+            <div class="edu-school-name">Universiti Tunku Abdul Rahman (UTAR)</div>
+            <div class="edu-faculty-name">Faculty of Information and Communication Technology (FICT)</div>
+            
+            <div class="edu-divider-line"></div>
+
+            <div class="edu-stats-list font-mono">
+              <div class="edu-stat-item">
+                <span class="k">Status:</span>
+                <span class="v">Undergraduate Student</span>
+              </div>
+              <div class="edu-stat-item">
+                <span class="k">Campus:</span>
+                <span class="v">Kampar, Perak, Malaysia</span>
+              </div>
+              <div class="edu-stat-item">
+                <span class="k">Current CGPA:</span>
+                <span class="v text-accent-gold">3.39</span>
+              </div>
+            </div>
+
+            <div class="edu-divider-line"></div>
+
+            <div class="edu-curriculum-block font-mono">
+              <span class="curriculum-heading">CORE CURRICULUM FOUNDATIONS:</span>
+              <div class="curriculum-pill-row">
+                <span>Database Systems &amp; SQL</span>
+                <span>Business Information Systems</span>
+                <span>Data Analytics &amp; BI</span>
+                <span>Enterprise Resource Planning</span>
+                <span>Applied Machine Learning</span>
+                <span>Digital Business Strategy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Categorized Domains -->
+          <div class="domain-cards-grid">
+            
+            <div class="domain-box">
+              <div class="domain-box-head font-mono">
+                <span class="d-index text-accent-blue">01.</span>
+                <span class="d-name">Programming Languages</span>
+              </div>
+              <div class="domain-tag-cloud font-mono">
+                <span>Python</span><span>JavaScript</span><span>PHP</span><span>HTML5</span><span>CSS3</span><span>C#</span>
+              </div>
+            </div>
+
+            <div class="domain-box">
+              <div class="domain-box-head font-mono">
+                <span class="d-index text-accent-emerald">02.</span>
+                <span class="d-name">Database &amp; Data Management</span>
+              </div>
+              <div class="domain-tag-cloud font-mono">
+                <span>MySQL</span><span>SQL</span><span>Database Design</span><span>Data Cleaning</span><span>Data Preparation</span><span>Database Admin</span>
+              </div>
+            </div>
+
+            <div class="domain-box">
+              <div class="domain-box-head font-mono">
+                <span class="d-index text-accent-gold">03.</span>
+                <span class="d-name">Data Analytics &amp; Visualisation</span>
+              </div>
+              <div class="domain-tag-cloud font-mono">
+                <span>Power BI</span><span>Excel</span><span>Data Visualisation</span><span>KPI Tracking</span><span>Dashboard Dev</span><span>Data Analysis</span>
+              </div>
+            </div>
+
+            <div class="domain-box">
+              <div class="domain-box-head font-mono">
+                <span class="d-index text-accent-purple">04.</span>
+                <span class="d-name">Frameworks &amp; Tools</span>
+              </div>
+              <div class="domain-tag-cloud font-mono">
+                <span>Laravel</span><span>FastAPI</span><span>XAMPP</span><span>Git</span><span>GitHub</span><span>VS Code</span>
+              </div>
+            </div>
+
+            <div class="domain-box">
+              <div class="domain-box-head font-mono">
+                <span class="d-index text-accent-rose">05.</span>
+                <span class="d-name">Machine Learning &amp; AI</span>
+              </div>
+              <div class="domain-tag-cloud font-mono">
+                <span>Scikit-learn</span><span>Machine Learning</span><span>Predictive Analytics</span><span>SHAP</span><span>Explainable AI</span><span>RAG Concepts</span>
+              </div>
+            </div>
+
+            <div class="domain-box">
+              <div class="domain-box-head font-mono">
+                <span class="d-index text-accent-blue">06.</span>
+                <span class="d-name">Other Technology Interests</span>
+              </div>
+              <div class="domain-tag-cloud font-mono">
+                <span>ERP Concepts</span><span>FinTech</span><span>IT Governance</span><span>Cybersecurity</span><span>Digital Transformation</span><span>IS Strategy</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================================================
+         SECTION 6: DEVELOPER CLI TERMINAL (INTERACTIVE EMBEDDED CONSOLE)
+         ========================================================================= -->
+    <section class="terminal-section section-boundary" id="terminal-section">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">06 // DEVELOPER INTERACTION</span>
+            <span class="meta-sub">AUTONOMOUS COMMAND LINE INTERFACE</span>
+          </div>
+          <h2 class="section-title">Interactive Terminal Console</h2>
+          <p class="section-subtext">
+            Type commands into the terminal or click the quick command pills below to query my credentials, projects, and systems data directly.
+          </p>
+        </div>
+
+        <div class="terminal-console-frame">
+          
+          <div class="terminal-topbar font-mono">
+            <div class="terminal-dots">
+              <span class="t-dot dot-red"></span>
+              <span class="t-dot dot-yellow"></span>
+              <span class="t-dot dot-green"></span>
+            </div>
+            <div class="terminal-heading-title">max@utar-studio: ~/dossier-terminal</div>
+            <div class="terminal-session-label font-mono">BASH · 64-BIT</div>
+          </div>
+
+          <!-- Quick Command Badges -->
+          <div class="terminal-quick-strip font-mono">
+            <span class="quick-lbl">QUICK COMMANDS:</span>
+            <button class="term-badge" data-cmd="help">help</button>
+            <button class="term-badge" data-cmd="fetch">fetch</button>
+            <button class="term-badge" data-cmd="about">about</button>
+            <button class="term-badge" data-cmd="value">value</button>
+            <button class="term-badge" data-cmd="cgpa">cgpa</button>
+            <button class="term-badge" data-cmd="awards">awards</button>
+            <button class="term-badge" data-cmd="projects">projects</button>
+            <button class="term-badge" data-cmd="skills">skills</button>
+            <button class="term-badge" data-cmd="internship">internship</button>
+            <button class="term-badge" data-cmd="sim">sim</button>
+            <button class="term-badge" data-cmd="theme">theme</button>
+            <button class="term-badge" data-cmd="contact">contact</button>
+            <button class="term-badge" data-cmd="clear">clear</button>
+          </div>
+
+          <!-- Output Log -->
+          <div class="terminal-viewport font-mono" id="terminalBody">
+            <div class="t-line text-muted">Initialize Max's Studio Terminal v3.0 ... [OK]</div>
+            <div class="t-line text-muted">Connected to Universiti Tunku Abdul Rahman (UTAR) FICT knowledge node ... [OK]</div>
+            <div class="t-line text-accent-gold">Type 'help' or click any command badge above to inspect data.</div>
+            <div class="t-space"></div>
+          </div>
+
+          <!-- Input Row -->
+          <div class="terminal-input-row font-mono">
+            <span class="t-user text-accent-emerald">max@studio:~$</span>
+            <input type="text" id="terminalInput" class="t-input font-mono" placeholder="Type a command (e.g. help, projects, cgpa, theme)..." autocomplete="off" spellcheck="false">
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================================================
+         SECTION 7: LET'S CONNECT (CONTACT)
+         ========================================================================= -->
+    <section class="contact-section section-boundary" id="contact">
+      <div class="container">
+        
+        <div class="section-heading-wrap">
+          <div class="section-meta font-mono">
+            <span class="meta-badge">07 // DIRECT DISCUSSIONS</span>
+            <span class="meta-sub">OPEN CHANNELS</span>
+          </div>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-subtext">
+            I'm always interested in connecting with people who share an interest in technology, data and digital innovation. Whether it's discussing a project, exchanging ideas or exploring professional opportunities, feel free to reach out.
+          </p>
+        </div>
+
+        <div class="contact-card-grid">
+          
+          <!-- Channels -->
+          <div class="contact-info-panel">
+            <h3 class="panel-box-title font-mono">DIRECT CHANNELS</h3>
+            
+            <div class="info-row">
+              <span class="info-lbl font-mono">EMAIL ADDRESS</span>
+              <div class="info-val-cluster font-mono">
+                <!-- EDIT: Replace with your actual email address -->
+                <a href="mailto:maxbrandon031@gmail.com" class="info-main-link" id="emailAddressVal">
+                  maxbrandon031@gmail.com
+                </a>
+                <button class="btn-copy-chip font-mono" id="btnCopyEmail" title="Copy to clipboard">Copy</button>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-lbl font-mono">LINKEDIN PROFILE</span>
+              <a href="https://www.linkedin.com/in/maxlcchung" target="_blank" rel="noreferrer" class="info-ext-link font-mono">
+                linkedin.com/in/maxlcchung <span class="arrow">↗</span>
+              </a>
+            </div>
+
+            <div class="info-row">
+              <span class="info-lbl font-mono">GITHUB REPOSITORIES</span>
+              <!-- EDIT: Replace with your actual GitHub profile URL -->
+              <a href="https://github.com/maxbrandon1019" target="_blank" rel="noreferrer" class="info-ext-link font-mono">
+                github.com/maxbrandon1019 <span class="arrow">↗</span>
+              </a>
+            </div>
+
+            <div class="info-row">
+              <span class="info-lbl font-mono">LOCATION</span>
+              <span class="info-plain font-mono">Kampar / Kuala Lumpur, Malaysia</span>
+            </div>
+
+            <div class="info-cta-block">
+              <button class="btn btn-primary btn-block font-mono" id="contactDossierBtn">
+                Launch Academic Dossier Modal &gt;
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Form -->
+          <div class="contact-form-panel">
+            <div class="form-panel-top font-mono">
+              <span class="text-accent-blue">DIRECT DISPATCH</span>
+              <span class="text-muted" id="formProtocolStatus">WEB3FORMS / MAILTO</span>
+            </div>
+
+            <form class="studio-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+              <!-- Web3Forms Access Key: Replace 'YOUR_ACCESS_KEY_HERE' once generated at web3forms.com -->
+              <input type="hidden" name="access_key" id="web3formsAccessKey" value="YOUR_ACCESS_KEY_HERE">
+              <input type="hidden" name="from_name" value="Portfolio Visitor">
+              <input type="hidden" name="subject" value="New Portfolio Inquiry - Max Chung">
+              
+              <div class="form-columns">
+                <div class="form-group">
+                  <label for="senderName" class="form-label font-mono">Your Name <span class="text-accent-rose">*</span></label>
+                  <input type="text" id="senderName" name="name" class="form-input" placeholder="e.g. Alex Tan" required>
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail" class="form-label font-mono">Email Address <span class="text-accent-rose">*</span></label>
+                  <input type="email" id="senderEmail" name="email" class="form-input" placeholder="e.g. alex@company.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="senderSubject" class="form-label font-mono">Subject / Topic</label>
+                <input type="text" id="senderSubject" name="subject_input" class="form-input" placeholder="e.g. Data Analytics / Project Inquiry">
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage" class="form-label font-mono">Message <span class="text-accent-rose">*</span></label>
+                <textarea id="senderMessage" name="message" rows="4" class="form-textarea" placeholder="Hello Max, I came across your portfolio..." required></textarea>
+              </div>
+
+              <button type="submit" id="btnSubmitContact" class="btn btn-primary btn-block font-mono">
+                Dispatch Email Directly <span class="arrow">→</span>
+              </button>
+
+              <div id="formStatusMsg" class="font-mono" style="display:none; margin-top:14px; padding:12px; border-radius:4px; font-size:0.85rem; line-height:1.5;"></div>
+
+              <p class="form-disclaimer font-mono">
+                Direct dispatch via Web3Forms API. Gracefully falls back to default email client (mailto:) if unconfigured or offline.
+              </p>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- =========================================================================
+       ACADEMIC DOSSIER MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="dossierModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      
+      <div class="modal-top font-mono">
+        <div class="modal-meta-left">
+          <span class="status-pill status-pill-primary">FORMAL ACADEMIC DOSSIER</span>
+          <span class="modal-doc-title">CURRICULUM VITAE // MAX</span>
+        </div>
+        <button class="modal-close-trigger" id="closeDossierBtn" aria-label="Close Dossier">✕</button>
+      </div>
+
+      <div class="modal-content-area">
+        
+        <!-- Printable CV -->
+        <div class="cv-sheet" id="cvDocument">
+          
+          <div class="cv-masthead">
+            <h1 class="cv-user-name">MAX</h1>
+            <p class="cv-user-title font-mono">
+              Bachelor of Information Systems (Honours) Digital Economy Technology<br>
+              Universiti Tunku Abdul Rahman (UTAR) · FICT · Malaysia
+            </p>
+            <div class="cv-user-contacts font-mono">
+              <span>📍 Malaysia</span> ·
+              <span>✉ maxbrandon031@gmail.com</span> ·
+              <span>🌐 https://github.com/maxbrandon1019</span> ·
+              <span>💼 linkedin.com/in/maxlcchung</span>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2 class="cv-block-title font-mono">01 // ACADEMIC ATTAINMENT &amp; FORMAL EDUCATION</h2>
+            <div class="cv-entry">
+              <div class="cv-entry-header">
+                <strong>Universiti Tunku Abdul Rahman (UTAR)</strong>
+                <span class="font-mono">2023 – Present</span>
+              </div>
+              <div class="cv-entry-sub">Faculty of Information and Communication Technology (FICT)</div>
+              <p>Degree: Bachelor of Information Systems (Honours) Digital Economy Technology</p>
+              <p><strong>Cumulative GPA:</strong> 3.39 / 4.00 (Honours Degree with Merit)</p>
+              <p><em>Core Studies:</em> Database Systems &amp; SQL, Enterprise Resource Planning (ERP), Data Analytics &amp; Visualisation, Machine Learning, Digital Business Strategy, Software Development.</p>
+            </div>
+            <div class="cv-entry" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-subtle);">
+              <div class="cv-entry-header">
+                <strong>Universiti Tunku Abdul Rahman (UTAR)</strong>
+                <span class="font-mono">Pre-University</span>
+              </div>
+              <div class="cv-entry-sub">Centre for Foundation Studies (CFS)</div>
+              <p>Programme: Foundation in Arts (Management and Accountancy)</p>
+              <p><strong>Cumulative GPA:</strong> 3.51 / 4.00 (Very Good)</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2 class="cv-block-title font-mono">02 // PROFESSIONAL INTERNSHIP EXPERIENCE</h2>
+            <div class="cv-entry">
+              <div class="cv-entry-header">
+                <strong>Data Analyst Intern — Talentbank</strong>
+                <span class="font-mono">19 Oct 2026 – 16 Jan 2027</span>
+              </div>
+              <div class="cv-entry-sub">Sri Hartamas, Kuala Lumpur, Malaysia</div>
+              <ul class="cv-list">
+                <li><strong>Database Engineering:</strong> Created relational database instances, inserted cleansed records, and maintained SQL data integrity.</li>
+                <li><strong>Data Cleaning &amp; Preparation:</strong> Cleaned large-scale datasets collected from career fair responses and attendee surveys.</li>
+                <li><strong>Forms Workspace:</strong> Developed a customisable forms workspace connected to a database for flexible data collection.</li>
+                <li><strong>Automated NLP Parsing:</strong> Developed a PDF resume reader to automate candidate information extraction.</li>
+                <li><strong>KPI Reporting:</strong> Contributed to executive KPI tracking, operational summaries, and dashboard reporting.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2 class="cv-block-title font-mono">03 // HONORS, AWARDS &amp; LEADERSHIP</h2>
+            <div class="cv-entry">
+              <div class="cv-entry-header">
+                <strong>UTAR Soft Skills Development Certificate (USSDC) — Platinum Award</strong>
+                <span class="font-mono">210 Points Achieved</span>
+              </div>
+              <p>Awarded the highest-tier Platinum standing representing 210 validated points in critical thinking, communication, leadership, and emotional intelligence.</p>
+            </div>
+            <div class="cv-entry" style="margin-top: 10px;">
+              <div class="cv-entry-header">
+                <strong>UTAR CARE Community Project</strong>
+                <span class="font-mono">24 Hours Community Service · 1/5 Stars Rating</span>
+              </div>
+              <p>Completed 24 total hours of dedicated community service and social impact volunteerism under the university CARE initiative.</p>
+            </div>
+          </div>
+
+          <div class="cv-block">
+            <h2 class="cv-block-title font-mono">04 // SELECTED TECHNICAL SYSTEMS (8 BUILDS)</h2>
+            <div class="cv-entry">
+              <strong>Smart-Lender Loan Eligibility Prediction (FYP)</strong> — Laravel 12, FastAPI, Calibrated XGBoost, SHAP, DiCE.
+            </div>
+            <div class="cv-entry">
+              <strong>Personal Portfolio &amp; Simulation Lab</strong> — Vanilla HTML5, CSS3, JavaScript, Canvas 2D, GitHub Pages.
+            </div>
+            <div class="cv-entry">
+              <strong>Max ERP Enterprise Suite</strong> — React 18, TypeScript, TailwindCSS, Firebase Firestore, Bun, AI Copilot.
+            </div>
+            <div class="cv-entry">
+              <strong>Katie Local AI Pet (Desktop Companion)</strong> — Electron 44, Node.js, Local Ollama Streaming API, Custom Pixel SVG Sprites, Painted Hitboxes.
+            </div>
+            <div class="cv-entry">
+              <strong>RAG AI-Powered Resume Filter</strong> — Python 3.10+, PyMuPDF, BM25 Hybrid Retrieval, SVG Radar Analytics, Streamlit, Docker.
+            </div>
+            <div class="cv-entry">
+              <strong>Personal Finance Tracker</strong> — Laravel 11, PHP 8.2, MySQL, Eloquent ORM, TailwindCSS.
+            </div>
+            <div class="cv-entry">
+              <strong>Techzone E-Commerce Storefront</strong> — HTML5, CSS3, Bootstrap 5.3, JavaScript, LocalStorage API.
+            </div>
+            <div class="cv-entry">
+              <strong>ChungChungCinema Booking System</strong> — C#, UWP (Universal Windows Platform), XAML.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer-strip font-mono">
+        <button class="btn-sm btn-ghost" id="btnCopyCv">Copy Plaintext CV</button>
+        <button class="btn-sm btn-primary" id="btnPrintCv">Print / Save as PDF</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div class="footer-info">
+        <div class="footer-logo font-mono">MAX<span>.</span>portfolio</div>
+        <p class="footer-desc">
+          Universiti Tunku Abdul Rahman (UTAR) · Faculty of Information and Communication Technology.
+        </p>
+        <p class="footer-copy font-mono">
+          © <span id="copyrightYear"></span> Max Chung. Zero dependencies. Available in Light &amp; Dark themes. Hosted on GitHub Pages.
+        </p>
+      </div>
+
+      <div class="footer-nav-block">
+        <nav class="footer-links font-mono">
+          <a href="#home">Overview</a>
+          <a href="#about">About</a>
+          <a href="#simulation-lab">Simulators</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#value-proposition">Value</a>
+          <a href="#skills">Capabilities</a>
+          <a href="#terminal-section">Terminal</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn-scroll-top font-mono" href="#home" id="btnScrollTop">
+          Back to Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SYSTEM ARCHITECTURE SPECIFICATION MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="specModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="spec-modal-header font-mono">
+        <div>
+          <span class="card-pill pill-blue" id="specModalCategory">SYSTEM ARCHITECTURE SPEC</span>
+          <h3 class="spec-header-title" id="specModalTitle">Project Specification</h3>
+        </div>
+        <button class="modal-close-trigger" id="closeSpecModalBtn" aria-label="Close specification modal">✕</button>
+      </div>
+      <div class="spec-modal-body" id="specModalBody">
+        <!-- Dynamically populated via script.js -->
+      </div>
+      <div class="modal-footer-strip font-mono">
+        <button class="btn-sm btn-primary" id="specModalCloseFooter">Close Specification</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING TOAST NOTIFICATION
+       ========================================================================= -->
+  <div class="toast-notification font-mono" id="toastNotification" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toastMsg">Email copied to clipboard!</span>
+  </div>
+
+</body>
+</html>

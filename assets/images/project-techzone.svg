@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <radialGradient id="techzoneBgGlow" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="100%" stop-color="#080B12"/>
+    </radialGradient>
+    <linearGradient id="cartHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="480" fill="url(#techzoneBgGlow)"/>
+  <rect x="20" y="20" width="760" height="440" rx="8" fill="#0C101A" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Top Titlebar -->
+  <line x1="20" y1="58" x2="780" y2="58" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <circle cx="44" cy="39" r="4.5" fill="#EF4444"/>
+  <circle cx="60" cy="39" r="4.5" fill="#F59E0B"/>
+  <circle cx="76" cy="39" r="4.5" fill="#10B981"/>
+  <text x="100" y="43" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#94A3B8">UCCD2323 // TECHZONE E-COMMERCE STOREFRONT &amp; CHECKOUT ENGINE</text>
+  
+  <rect x="586" y="28" width="178" height="22" rx="3" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.3)" stroke-width="1"/>
+  <circle cx="598" cy="39" r="3" fill="#38BDF8"/>
+  <text x="608" y="43" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#38BDF8">BOOTSTRAP 5.3 + LOCALSTORAGE</text>
+
+  <!-- Main Storefront & Checkout Workspace -->
+  <g transform="translate(36, 72)">
+    
+    <!-- Left Column: Storefront & Product Catalog (products.html) -->
+    <g transform="translate(0, 0)">
+      <rect width="440" height="340" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      
+      <!-- Storefront Top Navbar Mockup -->
+      <g transform="translate(12, 12)">
+        <rect width="416" height="32" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <!-- Brand Logo -->
+        <rect x="10" y="7" width="18" height="18" rx="3" fill="#0284C7"/>
+        <text x="19" y="20" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">T</text>
+        <text x="34" y="21" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Techzone</text>
+
+        <!-- Nav Links -->
+        <text x="120" y="20" font-family="'Inter', sans-serif" font-size="9.5" fill="#CBD5E1">Home</text>
+        <text x="160" y="20" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#38BDF8">Products</text>
+        <text x="215" y="20" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">About</text>
+        <text x="255" y="20" font-family="'Inter', sans-serif" font-size="9.5" fill="#94A3B8">My Cart (2)</text>
+
+        <!-- Avatar & Sign In State -->
+        <circle cx="396" cy="16" r="8" fill="#1E293B"/>
+        <text x="396" y="19" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#34D399">✓</text>
+        <text x="346" y="20" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#34D399">Max (User)</text>
+      </g>
+
+      <!-- Category Filter Tabs -->
+      <g transform="translate(12, 54)">
+        <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#64748B">CATEGORIES:</text>
+        <rect x="76" y="2" width="46" height="18" rx="3" fill="#141E30" stroke="rgba(56,189,248,0.3)" stroke-width="1"/>
+        <text x="99" y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#38BDF8">All (7)</text>
+
+        <rect x="128" y="2" width="60" height="18" rx="3" fill="#141E30"/>
+        <text x="158" y="14" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">Laptops</text>
+
+        <rect x="194" y="2" width="56" height="18" rx="3" fill="#141E30"/>
+        <text x="222" y="14" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">Phones</text>
+
+        <rect x="256" y="2" width="76" height="18" rx="3" fill="#141E30"/>
+        <text x="294" y="14" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">Accessories</text>
+      </g>
+
+      <!-- Products Grid (4 featured items from products.html) -->
+      <g transform="translate(12, 82)">
+        <!-- Product 1: Apple MacBook Pro M4 -->
+        <g transform="translate(0, 0)">
+          <rect width="202" height="114" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <!-- Image Box -->
+          <rect x="8" y="8" width="64" height="64" rx="3" fill="#0A0E17"/>
+          <text x="40" y="44" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">[LAPTOP]</text>
+          
+          <text x="80" y="22" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">MacBook Pro M4</text>
+          <text x="80" y="36" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">Category: Laptops</text>
+          <text x="80" y="52" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#F59E0B">RM 4,999.90</text>
+          
+          <rect x="8" y="80" width="186" height="24" rx="3" fill="#0284C7"/>
+          <text x="101" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">✓ IN CART (QTY: 1)</text>
+        </g>
+
+        <!-- Product 2: iPhone 16 Pro Max -->
+        <g transform="translate(214, 0)">
+          <rect width="202" height="114" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect x="8" y="8" width="64" height="64" rx="3" fill="#0A0E17"/>
+          <text x="40" y="44" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">[PHONE]</text>
+          
+          <text x="80" y="22" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">iPhone 16 Pro Max</text>
+          <text x="80" y="36" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">Category: Phones</text>
+          <text x="80" y="52" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#F59E0B">RM 5,499.90</text>
+          
+          <rect x="8" y="80" width="186" height="24" rx="3" fill="#141E30" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="101" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">+ Add to Cart</text>
+        </g>
+
+        <!-- Product 3: FineWoven Wallet with MagSafe -->
+        <g transform="translate(0, 124)">
+          <rect width="202" height="114" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect x="8" y="8" width="64" height="64" rx="3" fill="#0A0E17"/>
+          <text x="40" y="44" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">[WALLET]</text>
+          
+          <text x="80" y="22" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#F8FAFC">FineWoven Wallet</text>
+          <text x="80" y="36" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">MagSafe Accessory</text>
+          <text x="80" y="52" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#F59E0B">RM 279.90</text>
+          
+          <rect x="8" y="80" width="186" height="24" rx="3" fill="#0284C7"/>
+          <text x="101" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">✓ IN CART (QTY: 1)</text>
+        </g>
+
+        <!-- Product 4: Apple Magic Mouse 2 -->
+        <g transform="translate(214, 124)">
+          <rect width="202" height="114" rx="4" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect x="8" y="8" width="64" height="64" rx="3" fill="#0A0E17"/>
+          <text x="40" y="44" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">[MOUSE]</text>
+          
+          <text x="80" y="22" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" fill="#F8FAFC">Magic Mouse 2</text>
+          <text x="80" y="36" font-family="'Inter', sans-serif" font-size="8" fill="#94A3B8">Wireless Bluetooth</text>
+          <text x="80" y="52" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#F59E0B">RM 429.90</text>
+          
+          <rect x="8" y="80" width="186" height="24" rx="3" fill="#141E30" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="101" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">+ Add to Cart</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Right Column: Cart State Engine & Multi-Step Checkout (cart.js, checkout.js) -->
+    <g transform="translate(454, 0)">
+      <rect width="274" height="340" rx="5" fill="#0E131F" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <rect x="0" y="0" width="274" height="30" rx="5" fill="#131A29"/>
+      <text x="12" y="20" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#F8FAFC">SHOPPING CART &amp; CHECKOUT</text>
+      <rect x="194" y="5" width="68" height="18" rx="2" fill="rgba(16,185,129,0.15)"/>
+      <text x="228" y="18" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#34D399">cart.js SYNC</text>
+
+      <!-- Cart Items Table Breakdown -->
+      <g transform="translate(12, 42)">
+        <text x="0" y="10" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" fill="#64748B">LOCALSTORAGE ITEM ARRAY:</text>
+
+        <!-- Item 1 -->
+        <g transform="translate(0, 18)">
+          <rect width="250" height="34" rx="3" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <text x="8" y="16" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#F8FAFC">MacBook Pro M4</text>
+          <text x="8" y="27" font-family="'JetBrains Mono', monospace" font-size="8" fill="#FBBF24">RM 4,999.90</text>
+          <!-- Quantity Control -->
+          <rect x="180" y="8" width="16" height="18" rx="2" fill="#1E293B"/>
+          <text x="188" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#CBD5E1">-</text>
+          <text x="206" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#F8FAFC">1</text>
+          <rect x="216" y="8" width="16" height="18" rx="2" fill="#1E293B"/>
+          <text x="224" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#CBD5E1">+</text>
+        </g>
+
+        <!-- Item 2 -->
+        <g transform="translate(0, 58)">
+          <rect width="250" height="34" rx="3" fill="#131A29" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <text x="8" y="16" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#F8FAFC">FineWoven Wallet</text>
+          <text x="8" y="27" font-family="'JetBrains Mono', monospace" font-size="8" fill="#FBBF24">RM 279.90</text>
+          <rect x="180" y="8" width="16" height="18" rx="2" fill="#1E293B"/>
+          <text x="188" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#CBD5E1">-</text>
+          <text x="206" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#F8FAFC">1</text>
+          <rect x="216" y="8" width="16" height="18" rx="2" fill="#1E293B"/>
+          <text x="224" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#CBD5E1">+</text>
+        </g>
+
+        <!-- Voucher Code Box (cart.js logic) -->
+        <g transform="translate(0, 100)">
+          <rect width="250" height="34" rx="3" fill="#141E30" stroke="rgba(56,189,248,0.25)" stroke-width="1"/>
+          <text x="8" y="16" font-family="'JetBrains Mono', monospace" font-size="8" fill="#64748B">VOUCHER APPLIED:</text>
+          <text x="8" y="27" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#38BDF8">TECH10 (10% OFF DISCOUNT)</text>
+          <text x="242" y="22" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#34D399">-RM 527.98</text>
+        </g>
+
+        <!-- Pricing Math -->
+        <g transform="translate(0, 144)">
+          <line x1="0" y1="0" x2="250" y2="0" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="0" y="14" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">Cart Subtotal</text>
+          <text x="250" y="14" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CBD5E1">RM 5,279.80</text>
+
+          <text x="0" y="28" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">Voucher Discount</text>
+          <text x="250" y="28" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#34D399">-RM 527.98</text>
+
+          <text x="0" y="42" font-family="'Inter', sans-serif" font-size="8.5" fill="#94A3B8">Standard Shipping</text>
+          <text x="250" y="42" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CBD5E1">RM 10.00</text>
+
+          <text x="0" y="62" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#F8FAFC">TOTAL PAYABLE</text>
+          <text x="250" y="62" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#F59E0B">RM 4,761.82</text>
+
+          <!-- Checkout Action Button -->
+          <rect x="0" y="74" width="250" height="28" rx="3" fill="#0284C7"/>
+          <text x="125" y="92" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#FFFFFF">EXECUTE ORDER CHECKOUT ▶</text>
+
+          <!-- Cookie Consent & Profile Log -->
+          <text x="0" y="120" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#10B981">● Order committed to orderhistory.html</text>
+          <text x="0" y="132" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#64748B">● cookiesAccepted: true | session active</text>
+        </g>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- Bottom Architecture Pill Footer -->
+  <g transform="translate(36, 424)">
+    <text x="0" y="16" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748B">STACK:</text>
+    <rect x="52" y="4" width="70" height="18" rx="3" fill="#131A29"/>
+    <text x="87" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">HTML5 DOM</text>
+
+    <rect x="128" y="4" width="94" height="18" rx="3" fill="#131A29"/>
+    <text x="175" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Bootstrap 5.3</text>
+
+    <rect x="228" y="4" width="86" height="18" rx="3" fill="#131A29"/>
+    <text x="271" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">JavaScript ES6</text>
+
+    <rect x="320" y="4" width="112" height="18" rx="3" fill="#131A29"/>
+    <text x="376" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">LocalStorage API</text>
+
+    <rect x="438" y="4" width="94" height="18" rx="3" fill="#131A29"/>
+    <text x="485" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Voucher Engine</text>
+
+    <rect x="538" y="4" width="80" height="18" rx="3" fill="#131A29"/>
+    <text x="578" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#94A3B8">Cart State</text>
+
+    <text x="734" y="16" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#38BDF8">github.com/maxbrandon1019/techzone-fewd</text>
+  </g>
+</svg>

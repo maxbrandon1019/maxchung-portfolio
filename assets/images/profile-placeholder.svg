@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="100%" height="100%">
+  <rect width="600" height="700" fill="#F0EDE6"/>
+  <rect x="20" y="20" width="560" height="660" fill="none" stroke="#DCD8CE" stroke-width="1.5"/>
+  <line x1="20" y1="80" x2="580" y2="80" stroke="#E5E1D7" stroke-width="1"/>
+  
+  <!-- Editorial Corner Marks -->
+  <path d="M 20 40 L 40 40" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 40 20 L 40 40" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 580 40 L 560 40" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 560 20 L 560 40" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 20 660 L 40 660" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 40 680 L 40 660" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 580 660 L 560 660" stroke="#B76E55" stroke-width="2"/>
+  <path d="M 560 680 L 560 660" stroke="#B76E55" stroke-width="2"/>
+
+  <!-- Top Metadata -->
+  <text x="40" y="55" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" fill="#8C887B">FIG. 01 / PORTRAIT PLACEHOLDER</text>
+  <text x="560" y="55" text-anchor="end" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="1" fill="#B76E55">UTAR · FICT</text>
+
+  <!-- Silhouette / Monogram Frame -->
+  <g transform="translate(160, 150)">
+    <!-- Elegant Circle -->
+    <circle cx="140" cy="140" r="120" fill="#E5E1D7"/>
+    <circle cx="140" cy="140" r="119" fill="none" stroke="#D0CBC0" stroke-width="1.5"/>
+    
+    <!-- Monogram Initial -->
+    <text x="140" y="170" text-anchor="middle" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="96" font-weight="600" fill="#242424" letter-spacing="-2">M</text>
+    <circle cx="205" cy="165" r="7" fill="#B76E55"/>
+  </g>
+
+  <!-- Framing Grid -->
+  <g stroke="#E0DDD4" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="80" y1="460" x2="520" y2="460"/>
+    <line x1="80" y1="580" x2="520" y2="580"/>
+  </g>
+
+  <!-- Text Info -->
+  <text x="300" y="495" text-anchor="middle" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="18" font-weight="600" fill="#242424" letter-spacing="-0.3">Max · Student Portfolio</text>
+  <text x="300" y="522" text-anchor="middle" font-family="'Inter', -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6E6A5E">Bachelor of Information Systems (Honours)</text>
+  <text x="300" y="542" text-anchor="middle" font-family="'Inter', -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6E6A5E">Digital Economy Technology · UTAR</text>
+
+  <rect x="170" y="605" width="260" height="32" rx="3" fill="#E6E2D8"/>
+  <text x="300" y="625" text-anchor="middle" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1" fill="#757064">REPLACE WITH assets/images/profile.jpg</text>
+</svg>

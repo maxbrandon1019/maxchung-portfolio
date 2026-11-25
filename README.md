@@ -55,7 +55,8 @@ The website features an instant, seamless theme toggle between:
 
 ## 📦 Showcase of 8 Deployed Systems & Projects
 
-1. **Smart-Lender: Explainable Loan Eligibility Prediction (Final Year Project)**
+1. **Loan Eligibility Prediction and Recommendation System (Final Year Project)**
+   - *Subtitle:* Smart-Lender: Explainable Loan Eligibility Prediction
    - *Stack:* Laravel 12, FastAPI, Calibrated XGBoost v2.0, SHAP, DiCE, MySQL.
    - *Benchmark:* ROC-AUC: 0.9518 · PR-AUC: 0.8509 · Accuracy: 90.85% · Default Recall: 84.27% (Test N = 8,797).
    - *Focus:* Explainable AI, feature importances, counterfactual recourse, and human-in-the-loop (HITL) review.

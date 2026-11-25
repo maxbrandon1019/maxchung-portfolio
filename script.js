@@ -203,7 +203,7 @@ Location: Sri Hartamas, Kuala Lumpur, Malaysia
 - KPI Analytics: Supported operational reporting and management dashboard development.
 
 4. SELECTED TECHNICAL PROJECTS (8 BUILDS):
-- Smart-Lender Loan Prediction (FYP): Laravel 12, FastAPI, Calibrated XGBoost (ROC-AUC 0.9518), SHAP & DiCE, HITL Review.
+- Loan Eligibility Prediction and Recommendation System (FYP) [Smart-Lender: Explainable Loan Eligibility Prediction]: Laravel 12, FastAPI, Calibrated XGBoost (ROC-AUC 0.9518), SHAP & DiCE, HITL Review.
 - Personal Portfolio & Simulation Lab: Pure Vanilla HTML5, CSS3, JavaScript, Canvas 2D, Dual Themes.
 - Max ERP Enterprise Platform: React 18, TypeScript, TailwindCSS, Firebase Firestore, Bun, AI Copilot.
 - Katie Local AI Pet (Desktop Companion): Electron 44, Node.js, Local Ollama Streaming API, Custom Pixel SVG Sprites.
@@ -1232,7 +1232,7 @@ Found'n CGPA  : 3.51 / 4.00 [Academic Standing: Very Good]`,
     - Awarded 1 out of 5 stars recognition for direct community impact.`,
 
     projects: `DEPLOYED SYSTEMS & RESEARCH (8 BUILDS):
-[01] Smart-Lender Loan Prediction (FYP) : Calibrated XGBoost + FastAPI + Laravel 12 + SHAP/DiCE
+[01] Loan Eligibility Prediction & Rec. System (FYP): Smart-Lender · Calibrated XGBoost + FastAPI + Laravel 12 + SHAP/DiCE
 [02] Personal Portfolio & Simulation Lab: Vanilla HTML5/CSS3/JS, Canvas 2D, Dual Themes
 [03] Max ERP Enterprise Platform        : React 18 + TypeScript + Firebase + Bun + AI Copilot
 [04] Katie Local AI Pet (Desktop App)   : Electron 44 + Local Ollama Streaming + Pixel Sprites
@@ -1503,7 +1503,8 @@ Location : Kampar & Kuala Lumpur, Malaysia`,
 
   const projectSpecs = {
     'smart-lender': {
-      title: 'Smart-Lender: Explainable Loan Eligibility Prediction System',
+      title: 'Loan Eligibility Prediction and Recommendation System',
+      subtitle: 'Smart-Lender: Explainable Loan Eligibility Prediction',
       category: 'FYP // MACHINE LEARNING & XAI',
       problem: 'Traditional commercial lending models operate as uncalibrated black-boxes. They provide no transparency to applicants, offer no actionable steps to overcome credit rejection, and risk non-compliance with evolving consumer credit governance frameworks.',
       architecture: `<ul>
@@ -1841,7 +1842,13 @@ private void SeatButton_Click(object sender, RoutedEventArgs e)
     if (!spec || !specModal) return;
 
     if (specModalCategory) specModalCategory.textContent = spec.category;
-    if (specModalTitle) specModalTitle.textContent = spec.title;
+    if (specModalTitle) {
+      if (spec.subtitle) {
+        specModalTitle.innerHTML = `${escapeHtml(spec.title)}<div class="font-mono text-accent-gold" style="font-size: 0.84rem; font-weight: 600; margin-top: 4px;">${escapeHtml(spec.subtitle)}</div>`;
+      } else {
+        specModalTitle.textContent = spec.title;
+      }
+    }
 
     if (specModalBody) {
       specModalBody.innerHTML = `

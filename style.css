@@ -2446,6 +2446,98 @@ button {
   font-size: 0.84rem;
 }
 
+/* CGPA Progression & Learning Velocity Card in Dossier */
+.cgpa-journey-card {
+  background-color: var(--canvas-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 16px 20px;
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+.cgpa-journey-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.journey-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.journey-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  letter-spacing: 0.06em;
+}
+
+.journey-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.journey-delta-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--accent-emerald-glow);
+  color: var(--accent-emerald);
+  border: 1px solid var(--accent-emerald);
+}
+
+.cgpa-chart-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.cgpa-trajectory-svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.cgpa-journey-milestones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.milestone-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.72rem;
+}
+
+.m-sem {
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.m-desc {
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .cgpa-journey-milestones {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modal-footer-strip {
   background-color: var(--bg-surface-elevated);
   border-top: 1px solid var(--border-medium);

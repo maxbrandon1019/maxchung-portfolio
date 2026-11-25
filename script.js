@@ -180,6 +180,7 @@ Universiti Tunku Abdul Rahman (UTAR) (2023 - Present)
 Degree: Bachelor of Information Systems (Honours) Digital Economy Technology
 Faculty of Information and Communication Technology (FICT), Kampar, Malaysia
 Cumulative GPA: 3.39 / 4.00 (Honours Degree with Merit)
+CGPA Learning Velocity (7 Trimesters): 2.97 -> 3.18 -> 3.39 -> 3.34 -> 3.39 -> 3.42 (Peak) -> 3.39 (+0.42 acceleration)
 Core Knowledge: Database Systems & SQL, Data Analytics & BI, ERP Architecture, Machine Learning, Digital Business Strategy.
 
 Universiti Tunku Abdul Rahman (UTAR) (Pre-University)
@@ -1215,6 +1216,12 @@ Institution 01: Universiti Tunku Abdul Rahman (UTAR) — FICT
 Degree        : Bachelor of Information Systems (Honours) Digital Economy Technology
 Status        : Undergraduate (2023 – Present)
 Degree CGPA   : 3.39 / 4.00 [Classification: Honours Degree with Merit]
+
+7-Trimester Academic Progression & Learning Velocity:
+[Y1T1] 2.97 ──(+0.21)──> [Y1T2] 3.18 ──(+0.21)──> [Y1T3] 3.39
+         ──(-0.05)──> [Y2T1] 3.34 ──(+0.05)──> [Y2T2] 3.39 ──(+0.03)──> [Y2T3] 3.42 (Peak)
+         ──(-0.03)──> [Y3T1] 3.39 (Current Baseline)
+Trajectory    : Continuous Merit standing across upper division coursework (+0.42 overall leap)
 
 Institution 02: Universiti Tunku Abdul Rahman (UTAR) — CFS
 Pre-University: Foundation in Arts (Management and Accountancy)

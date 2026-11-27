@@ -1170,6 +1170,7 @@ BACKGROUND & FOCUS:
 - skills      : Print categorized technical domains and tools
 - internship  : Inspect Talentbank Data Analyst internship details
 - sim         : Jump directly to the interactive systems simulation lab
+- tech [name] : Cross-reference projects, simulators & experience by technology
 - theme       : Toggle between White (Light) and Black (Dark) theme modes
 - contact     : Display verified email, LinkedIn, and GitHub links
 - clear       : Clear terminal viewport`,
@@ -1290,6 +1291,39 @@ Location : Kampar & Kuala Lumpur, Malaysia`,
 
     if (rawCmd === 'clear') {
       terminalBody.innerHTML = '';
+      return;
+    }
+
+    if (rawCmd.startsWith('tech')) {
+      const parts = rawCmd.split(/\s+/);
+      const sub = parts.slice(1).join(' ').trim();
+      if (!sub || sub === 'list' || sub === 'help') {
+        const respLine = document.createElement('div');
+        respLine.className = 't-line text-accent-blue';
+        respLine.innerHTML = `<pre style="font-family: inherit; margin: 4px 0; white-space: pre-wrap;">POPULAR FILTER TAGS:
+python, javascript, php, c#, mysql, sql, react, laravel, fastapi, power bi, electron, docker, shap, excel, erp
+Usage: tech &lt;name&gt; (e.g. 'tech python' or 'tech clear')</pre>`;
+        terminalBody.appendChild(respLine);
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+        return;
+      }
+      if (sub === 'clear') {
+        if (typeof clearTechFilter === 'function') clearTechFilter();
+        const respLine = document.createElement('div');
+        respLine.className = 't-line text-accent-emerald';
+        respLine.textContent = `Technology cross-filter cleared. All cards and simulators restored.`;
+        terminalBody.appendChild(respLine);
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+        return;
+      }
+      const matchCount = typeof applyTechFilter === 'function' ? applyTechFilter(sub) : 0;
+      const respLine = document.createElement('div');
+      respLine.className = 't-line text-accent-blue';
+      respLine.textContent = matchCount > 0
+        ? `Cross-filtered by "${sub}": ${matchCount} matching element(s) illuminated. Toast banner active.`
+        : `No direct matches for "${sub}". Active filter reset.`;
+      terminalBody.appendChild(respLine);
+      terminalBody.scrollTop = terminalBody.scrollHeight;
       return;
     }
 
@@ -1931,5 +1965,335 @@ private void SeatButton_Click(object sender, RoutedEventArgs e)
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+
+  // =========================================================================
+  // 14. Interactive Technology Cross-Filtering Engine
+  // =========================================================================
+  let activeTechFilter = null;
+
+  const techToast = document.getElementById('techFilterToast');
+  const tfActiveTech = document.getElementById('tfActiveTech');
+  const tfMatchCount = document.getElementById('tfMatchCount');
+  const btnTfJump = document.getElementById('btnTfJump');
+  const btnTfClear = document.getElementById('btnTfClear');
+
+  const domainTagSpans = document.querySelectorAll('.domain-tag-cloud span');
+  const allProjectCards = document.querySelectorAll('.project-card');
+  const allExperienceCards = document.querySelectorAll('.experience-card');
+  const allLabTabs = document.querySelectorAll('.lab-tab');
+
+  // Simulator tab technology associations
+  const SIMULATOR_TECH_ASSOC = {
+    'tab-ml-shap': [
+      'python', 'fastapi', 'xgboost', 'shap', 'dice', 'xai', 'scikit-learn', 'scikitlearn',
+      'machine learning', 'predictive', 'predictive analytics', 'explainable ai', 'hitl'
+    ],
+    'tab-stream-bi': [
+      'power bi', 'powerbi', 'sql', 'mysql', 'excel', 'data visualisation', 'visualisation',
+      'kpi', 'kpi tracking', 'dashboard', 'dashboard dev', 'data analysis', 'analytics', 'fintech'
+    ],
+    'tab-cinema-grid': [
+      'c#', 'csharp', 'uwp', 'xaml', 'desktop engineering', 'desktop', 'algorithm',
+      'pricing', 'fewd', 'is strategy', 'digital business strategy'
+    ],
+    'tab-resume-nlp': [
+      'python', 'pymupdf', 'bm25', 'rag', 'rag concepts', 'nlp', 'data cleaning',
+      'data preparation', 'cleansing', 'regex', 'streamlit', 'docker', 'machine learning'
+    ]
+  };
+
+  // Normalization helper
+  function cleanTechKey(str) {
+    if (!str) return '';
+    return str.toLowerCase().replace(/[^a-z0-9#+]/g, '');
+  }
+
+  // Synonym/family clusters for intelligent cross-referencing
+  const TECH_CLUSTERS = {
+    'python': ['python', 'fastapi', 'pymupdf', 'streamlit', 'xgboost', 'shap', 'scikitlearn', 'scikit-learn', 'regex'],
+    'fastapi': ['fastapi', 'python', 'calibrated', 'xgboost', 'shap'],
+    'javascript': ['javascript', 'js', 'react', 'electron', 'vite', 'fewd', 'typescript', 'bun', 'html5', 'css3'],
+    'js': ['javascript', 'js', 'react', 'electron', 'vite', 'typescript'],
+    'typescript': ['typescript', 'react', 'react 18', 'bun', 'tailwind'],
+    'php': ['php', 'laravel', 'laravel 11', 'laravel 12', 'eloquent', 'mysql', 'xampp'],
+    'laravel': ['laravel', 'laravel 11', 'laravel 12', 'php', 'eloquent', 'mysql', 'fastapi'],
+    'c#': ['c#', 'csharp', 'uwp', 'xaml', 'desktop'],
+    'csharp': ['c#', 'csharp', 'uwp', 'xaml', 'desktop'],
+    'uwp': ['c#', 'uwp', 'xaml', 'desktop'],
+    'mysql': ['mysql', 'sql', 'database', 'relational', 'eloquent', 'schema', 'sqlite'],
+    'sql': ['sql', 'mysql', 'database', 'relational', 'schema', 'data cleaning'],
+    'database': ['database', 'mysql', 'sql', 'firebase', 'firestore', 'schema'],
+    'powerbi': ['power bi', 'powerbi', 'excel', 'bi', 'dashboard', 'visualisation', 'kpi', 'analytics'],
+    'power bi': ['power bi', 'powerbi', 'excel', 'bi', 'dashboard', 'visualisation', 'kpi', 'analytics'],
+    'excel': ['excel', 'power bi', 'kpi', 'analytics', 'visualisation', 'dashboard'],
+    'react': ['react', 'react 18', 'typescript', 'tailwind', 'tailwindcss', 'bun', 'firebase', 'erp'],
+    'electron': ['electron', 'electron 44', 'node', 'nodejs', 'ollama', 'local-first'],
+    'docker': ['docker', 'container', 'streamlit', 'rag'],
+    'shap': ['shap', 'dice', 'xai', 'explainable ai', 'explainable', 'xgboost', 'machine learning'],
+    'xgboost': ['xgboost', 'shap', 'calibrated', 'machine learning', 'predictive'],
+    'machinelearning': ['machine learning', 'ml', 'xgboost', 'shap', 'scikit-learn', 'scikitlearn', 'predictive', 'rag'],
+    'explainableai': ['explainable ai', 'explainable', 'shap', 'dice', 'xai', 'calibrated'],
+    'rag': ['rag', 'rag concepts', 'pymupdf', 'bm25', 'nlp', 'streamlit', 'docker'],
+    'ragconcepts': ['rag', 'rag concepts', 'pymupdf', 'bm25', 'nlp'],
+    'erp': ['erp', 'erp concepts', 'enterprise', 'react', 'firebase', 'bun', 'business'],
+    'erpconcepts': ['erp', 'erp concepts', 'enterprise', 'react', 'firebase', 'bun'],
+    'fintech': ['fintech', 'finance', 'loan', 'smart-lender', 'cashflow', 'pricing'],
+    'kpi': ['kpi', 'kpi tracking', 'dashboard', 'visualisation', 'power bi', 'analytics'],
+    'html5': ['html5', 'html', 'css3', 'bootstrap', 'fewd'],
+    'css3': ['css3', 'tailwind', 'bootstrap', 'grid', 'html5'],
+    'bootstrap': ['bootstrap', 'html5', 'css3', 'fewd', 'javascript'],
+    'tailwind': ['tailwind', 'tailwindcss', 'react', 'laravel'],
+    'git': ['git', 'github', 'version control'],
+    'github': ['github', 'git', 'pages'],
+    'datacleaning': ['cleaning', 'cleansing', 'data cleaning', 'data preparation', 'survey', 'regex'],
+    'datacleansing': ['cleaning', 'cleansing', 'data cleaning', 'data preparation', 'survey', 'regex'],
+    'datapreparation': ['preparation', 'cleaning', 'cleansing', 'data', 'regex']
+  };
+
+  // Fuzzy / cluster matcher between query string and target text
+  function doesTechMatch(queryStr, targetText) {
+    if (!queryStr || !targetText) return false;
+    const qRaw = queryStr.toLowerCase().trim();
+    const tRaw = targetText.toLowerCase().trim();
+    if (qRaw === tRaw) return true;
+    if (tRaw.includes(qRaw) || qRaw.includes(tRaw)) return true;
+
+    const qClean = cleanTechKey(qRaw);
+    const tClean = cleanTechKey(tRaw);
+    if (qClean && tClean && (tClean.includes(qClean) || qClean.includes(tClean))) return true;
+
+    // Check cluster
+    const cluster = TECH_CLUSTERS[qClean] || TECH_CLUSTERS[qRaw];
+    if (cluster) {
+      for (const item of cluster) {
+        const itemClean = cleanTechKey(item);
+        if (tClean.includes(itemClean) || tRaw.includes(item)) return true;
+      }
+    }
+
+    // Reverse check: target might have a cluster
+    const targetCluster = TECH_CLUSTERS[tClean] || TECH_CLUSTERS[tRaw];
+    if (targetCluster) {
+      for (const item of targetCluster) {
+        const itemClean = cleanTechKey(item);
+        if (qClean.includes(itemClean) || qRaw.includes(item)) return true;
+      }
+    }
+
+    return false;
+  }
+
+  function applyTechFilter(techName) {
+    if (!techName) return 0;
+    activeTechFilter = techName.trim();
+
+    // Reset project category chips to 'All' so filtered projects aren't hidden by category chips
+    const allChip = document.querySelector('.project-filter-strip .filter-chip[data-filter="all"]');
+    if (allChip) {
+      projectFilterChips.forEach(b => b.classList.remove('active'));
+      allChip.classList.add('active');
+    }
+
+    let matchedProjectCount = 0;
+    let matchedSimTabCount = 0;
+    let matchedExp = false;
+
+    // 1. Cross-reference Project Cards
+    allProjectCards.forEach(card => {
+      card.classList.remove('is-filtered-out'); // remove category hiding
+      const tags = card.querySelectorAll('.tag-item');
+      let cardMatched = false;
+
+      tags.forEach(tag => {
+        if (doesTechMatch(activeTechFilter, tag.textContent)) {
+          tag.classList.add('matched-tech-tag');
+          cardMatched = true;
+        } else {
+          tag.classList.remove('matched-tech-tag');
+        }
+      });
+
+      // Also check card header / title / subtitle for broader context
+      const cardTitle = card.querySelector('.project-title')?.textContent || '';
+      const cardSub = card.querySelector('.project-subtitle')?.textContent || '';
+      if (!cardMatched && (doesTechMatch(activeTechFilter, cardTitle) || doesTechMatch(activeTechFilter, cardSub))) {
+        cardMatched = true;
+      }
+
+      if (cardMatched) {
+        card.classList.remove('tech-dimmed');
+        card.classList.add('tech-highlight');
+        matchedProjectCount++;
+      } else {
+        card.classList.remove('tech-highlight');
+        card.classList.add('tech-dimmed');
+      }
+    });
+
+    // 2. Cross-reference Experience Card
+    allExperienceCards.forEach(card => {
+      const skillTags = card.querySelectorAll('.skill-tag');
+      let expMatched = false;
+
+      skillTags.forEach(tag => {
+        if (doesTechMatch(activeTechFilter, tag.textContent)) {
+          tag.classList.add('matched-tech-tag');
+          expMatched = true;
+        } else {
+          tag.classList.remove('matched-tech-tag');
+        }
+      });
+
+      const expBody = card.textContent || '';
+      if (!expMatched && doesTechMatch(activeTechFilter, expBody)) {
+        expMatched = true;
+      }
+
+      if (expMatched) {
+        card.classList.remove('tech-dimmed');
+        card.classList.add('tech-highlight');
+        matchedExp = true;
+      } else {
+        card.classList.remove('tech-highlight');
+        card.classList.add('tech-dimmed');
+      }
+    });
+
+    // 3. Cross-reference Simulator Tabs
+    allLabTabs.forEach(tab => {
+      const tabId = tab.getAttribute('data-tab');
+      const techList = SIMULATOR_TECH_ASSOC[tabId] || [];
+      const isMatch = techList.some(t => doesTechMatch(activeTechFilter, t));
+
+      if (isMatch) {
+        tab.classList.add('tab-tech-match');
+        matchedSimTabCount++;
+      } else {
+        tab.classList.remove('tab-tech-match');
+      }
+    });
+
+    // 4. Update Domain Cloud Tags (.active-filter-tag)
+    domainTagSpans.forEach(span => {
+      if (doesTechMatch(activeTechFilter, span.textContent)) {
+        span.classList.add('active-filter-tag');
+      } else {
+        span.classList.remove('active-filter-tag');
+      }
+    });
+
+    // 5. Update Floating Toast Banner
+    if (techToast) {
+      if (tfActiveTech) tfActiveTech.textContent = activeTechFilter;
+      if (tfMatchCount) {
+        const parts = [];
+        parts.push(`${matchedProjectCount} Project${matchedProjectCount === 1 ? '' : 's'}`);
+        if (matchedSimTabCount > 0) parts.push(`${matchedSimTabCount} Sim`);
+        if (matchedExp) parts.push(`1 Exp`);
+        tfMatchCount.textContent = parts.join(' · ');
+      }
+      techToast.classList.add('active');
+    }
+
+    return matchedProjectCount + matchedSimTabCount + (matchedExp ? 1 : 0);
+  }
+
+  function clearTechFilter() {
+    activeTechFilter = null;
+
+    // Remove dimmed & highlighted from projects
+    allProjectCards.forEach(card => {
+      card.classList.remove('tech-dimmed', 'tech-highlight');
+      card.querySelectorAll('.tag-item').forEach(tag => tag.classList.remove('matched-tech-tag'));
+    });
+
+    // Remove dimmed & highlighted from experience
+    allExperienceCards.forEach(card => {
+      card.classList.remove('tech-dimmed', 'tech-highlight');
+      card.querySelectorAll('.skill-tag').forEach(tag => tag.classList.remove('matched-tech-tag'));
+    });
+
+    // Remove simulator tab highlights
+    allLabTabs.forEach(tab => tab.classList.remove('tab-tech-match'));
+
+    // Remove domain tag highlights
+    domainTagSpans.forEach(span => span.classList.remove('active-filter-tag'));
+
+    // Hide toast
+    if (techToast) {
+      techToast.classList.remove('active');
+    }
+  }
+
+  // Bind clicks on domain tag cloud
+  domainTagSpans.forEach(span => {
+    span.addEventListener('click', () => {
+      const tech = span.textContent.trim();
+      if (activeTechFilter && activeTechFilter.toLowerCase() === tech.toLowerCase()) {
+        clearTechFilter();
+      } else {
+        applyTechFilter(tech);
+      }
+    });
+  });
+
+  // Bind clicks on project card tag items
+  document.querySelectorAll('.project-card .tag-item').forEach(tag => {
+    tag.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const tech = tag.textContent.trim();
+      if (activeTechFilter && activeTechFilter.toLowerCase() === tech.toLowerCase()) {
+        clearTechFilter();
+      } else {
+        applyTechFilter(tech);
+      }
+    });
+  });
+
+  // Bind clicks on experience skill tags
+  document.querySelectorAll('.experience-card .skill-tag').forEach(tag => {
+    tag.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const tech = tag.textContent.trim();
+      if (activeTechFilter && activeTechFilter.toLowerCase() === tech.toLowerCase()) {
+        clearTechFilter();
+      } else {
+        applyTechFilter(tech);
+      }
+    });
+  });
+
+  // Toast actions
+  if (btnTfClear) {
+    btnTfClear.addEventListener('click', clearTechFilter);
+  }
+
+  if (btnTfJump) {
+    btnTfJump.addEventListener('click', () => {
+      const highlightedProject = document.querySelector('.project-card.tech-highlight');
+      const matchingSimTab = document.querySelector('.lab-tab.tab-tech-match');
+      const highlightedExp = document.querySelector('.experience-card.tech-highlight');
+
+      if (highlightedProject) {
+        highlightedProject.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (matchingSimTab) {
+        const simSection = document.getElementById('simulation-lab');
+        if (simSection) simSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (highlightedExp) {
+        highlightedExp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        const projSection = document.getElementById('projects');
+        if (projSection) projSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  // Global ESC key to clear filter
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeTechFilter) {
+      clearTechFilter();
+    }
+  });
 
 });

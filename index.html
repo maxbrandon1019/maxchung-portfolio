@@ -1685,6 +1685,11 @@
           <!-- Right: Categorized Domains -->
           <div class="domain-cards-grid">
             
+            <div class="skills-filter-hint font-mono" style="grid-column: 1 / -1;">
+              <span class="hint-icon">⚡</span>
+              <span>Click any technology tag to cross-reference matching projects, simulators &amp; deliverables</span>
+            </div>
+            
             <div class="domain-box">
               <div class="domain-box-head font-mono">
                 <span class="d-index text-accent-blue">01.</span>
@@ -1936,7 +1941,21 @@
       </div>
     </section>
 
-
+    <!-- Floating Cross-Filter Toast Banner -->
+    <aside class="tech-filter-toast font-mono" id="techFilterToast" role="status" aria-live="polite">
+      <div class="tech-filter-toast-inner">
+        <span class="tf-pulse-dot" aria-hidden="true"></span>
+        <div class="tf-text-wrap">
+          <span class="tf-label">Filter:</span>
+          <span class="tf-name" id="tfActiveTech">Python</span>
+          <span class="tf-match-pill" id="tfMatchCount">0 Projects</span>
+        </div>
+        <div class="tf-actions">
+          <button type="button" class="btn-tf-action" id="btnTfJump">Jump to Results ↓</button>
+          <button type="button" class="btn-tf-clear" id="btnTfClear" aria-label="Clear filter">✕ Clear</button>
+        </div>
+      </div>
+    </aside>
 
   </main>
 
